@@ -1,0 +1,7 @@
+tests/implementations/*/vendor/
+qa-out/
+node_modules/
+.impeccable/hook.cache.json
+tests/implementations/.impeccable/
+.DS_Store
+Thumbs.db

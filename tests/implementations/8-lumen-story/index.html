@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumen — a desk lamp that follows your day (fictional product, layout test)</title>
+<meta name="description" content="Cinematic scroll-story test page for a fictional smart desk lamp. All specs and copy are placeholders.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="vendor/lenis.css">
+<style>
+  :root {
+    --bg:#0c0a08; --paper:#f3ead8; --muted:#b9ae9a; --line:#2b251d; --amber:#ffb257;
+    --display:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+    --text:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --glow:#cfe3ff; --o:.8; /* on :root so the SVG gradients in <defs> can inherit them */
+    --ease:cubic-bezier(.23,1,.32,1); --pad:clamp(1.25rem,4.5vw,5rem); --head:4rem;
+  }
+  *,*::before,*::after { box-sizing:border-box; }
+  html { scroll-padding-top:var(--head); }
+  body { margin:0; background:var(--bg); color:var(--paper); font:1.0625rem/1.6 var(--text); -webkit-font-smoothing:antialiased; }
+  h1,h2,h3 { font-family:var(--display); font-weight:500; letter-spacing:-.02em; margin:0; }
+  p { margin:0; }
+  a { color:inherit; }
+  :focus-visible { outline:3px solid var(--amber); outline-offset:3px; border-radius:2px; }
+  .skip { position:absolute; left:-999px; } .skip:focus { left:1rem; top:1rem; z-index:99; background:var(--paper); color:var(--bg); padding:.6rem .9rem; }
+  .eyebrow { font:600 .8125rem/1 var(--text); letter-spacing:.14em; text-transform:uppercase; color:var(--amber); }
+  .tag { display:inline-block; font:600 .75rem/1 ui-monospace,Menlo,monospace; letter-spacing:.06em; text-transform:uppercase; padding:.4rem .5rem; border:1px dashed currentColor; border-radius:3px; color:var(--muted); }
+
+  /* header + progress */
+  header.top { position:fixed; inset:0 0 auto 0; height:var(--head); z-index:20; display:flex; align-items:center; justify-content:space-between; padding:0 var(--pad); background:rgb(12 10 8 / .82); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-bottom:1px solid rgb(255 255 255 / .06); }
+  .brand { font:500 1.375rem/1 var(--display); text-decoration:none; letter-spacing:.02em; display:inline-flex; align-items:center; min-height:2.75rem; }
+  header nav { display:flex; gap:.25rem; align-items:center; }
+  header nav a { text-decoration:none; display:inline-flex; align-items:center; min-height:2.75rem; padding:0 .75rem; color:var(--muted); transition:color .2s var(--ease); }
+  header nav a:hover { color:var(--paper); }
+  header nav a.cta { color:var(--bg); background:var(--amber); border-radius:4px; font-weight:600; padding:0 1rem; margin-left:.5rem; }
+  header nav a.cta:hover { background:#ffc27a; }
+  .progress { position:fixed; top:0; left:0; right:0; height:3px; z-index:30; background:var(--amber); transform:scaleX(0); transform-origin:0 50%; }
+
+  /* hero */
+  .hero { position:relative; isolation:isolate; min-height:100svh; display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); align-items:center; gap:2rem; padding:calc(var(--head) + 2rem) var(--pad) 4rem; overflow:hidden; --mx:50; --my:40; }
+  .hero::before { content:""; position:absolute; inset:0; z-index:-1; background:radial-gradient(38rem 38rem at calc(var(--mx) * 1px) calc(var(--my) * 1px), rgb(255 178 87 / .16), transparent 70%); }
+  .hero h1 { font-size:clamp(3.25rem,1rem + 7.6vw,8.5rem); line-height:.95; }
+  .hero h1 .line { display:block; overflow:hidden; padding-bottom:.08em; } .hero h1 .line > span { display:block; }
+  .hero h1 em { color:var(--amber); font-style:italic; }
+  .hero .lede { max-width:34rem; margin-top:1.75rem; color:var(--muted); font-size:1.1875rem; }
+  .hero .actions { display:flex; gap:.75rem; flex-wrap:wrap; margin-top:2rem; }
+  .btn { display:inline-flex; align-items:center; min-height:3rem; padding:0 1.5rem; border:0; border-radius:4px; font:600 1rem var(--text); text-decoration:none; cursor:pointer; background:var(--amber); color:var(--bg); transition:transform .16s var(--ease), background-color .2s var(--ease); }
+  .btn:hover { background:#ffc27a; } .btn:active { transform:scale(.97); }
+  .btn.ghost { background:transparent; color:var(--paper); box-shadow:inset 0 0 0 1px #8a8070; } .btn.ghost:hover { background:#1b1710; }
+  .lamp-wrap { position:relative; aspect-ratio:4/5; width:min(100%,34rem); justify-self:center; }
+  .lamp-wrap svg, .stage svg { width:100%; height:100%; display:block; }
+  .scrollcue { position:absolute; left:var(--pad); bottom:1.5rem; font-size:.875rem; color:var(--muted); display:flex; align-items:center; gap:.6rem; }
+  .scrollcue i { display:block; width:1px; height:2.5rem; background:linear-gradient(var(--amber),transparent); }
+
+  /* lamp art (shared symbol) */
+  .stop-g { stop-color:var(--glow); }
+
+  /* story */
+  .story { position:relative; background:var(--stage-bg,#0d1219); transition:none; padding:5rem var(--pad); }
+  .story .intro { max-width:42rem; margin:0 auto 4rem; text-align:center; }
+  .story .intro h2 { font-size:clamp(2.25rem,1rem + 4vw,4.5rem); line-height:1.02; margin-top:1rem; }
+  .chaps { display:grid; gap:4rem; }
+  .chap { max-width:30rem; }
+  .chap h3 { font-size:clamp(2rem,1rem + 3vw,3.5rem); line-height:1; margin:.75rem 0 1rem; }
+  .chap p { color:var(--muted); }
+  .chap .kelvin { display:inline-flex; align-items:center; gap:.6rem; margin-top:1.25rem; font:600 .875rem var(--text); letter-spacing:.04em; }
+  .chap .kelvin i { width:.75rem; height:.75rem; border-radius:50%; background:var(--c); outline:1px solid rgb(255 255 255 / .35); outline-offset:3px; }
+  .dots { display:none; }
+
+  /* pinned (desktop, motion allowed): sticky stage inside a tall wrapper, scrubbed timeline, no ScrollTrigger pin (CLS) */
+  .story.is-sticky { height:420svh; padding:0; }
+  .story.is-sticky .intro { display:none; }
+  .story.is-sticky .stage-grid { position:sticky; top:0; height:100svh; display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); align-items:center; gap:3rem; padding:var(--head) var(--pad) 2rem; overflow:hidden; }
+  .story.is-sticky .stage { height:min(78svh,48rem); }
+  .story.is-sticky .chaps { position:relative; height:22rem; display:block; }
+  .story.is-sticky .chap { position:absolute; inset:0 auto auto 0; opacity:0; }
+  .story.is-sticky .chap:first-child { opacity:1; }
+  .story.is-sticky .dots { display:flex; gap:.5rem; position:absolute; right:var(--pad); bottom:2rem; align-items:center; font:600 .875rem var(--text); color:var(--muted); }
+  .dots span { width:.5rem; height:.5rem; border-radius:50%; background:#4a4234; transition:background-color .3s var(--ease), transform .3s var(--ease); }
+  .dots span.on { background:var(--amber); transform:scale(1.5); }
+  /* mobile / tablet re-authored: sticky lamp on top, chapters scroll beneath */
+  @media (max-width:60rem) {
+    .hero { grid-template-columns:1fr; padding-top:calc(var(--head) + 1rem); align-content:start; }
+    .lamp-wrap { width:min(78%,22rem); order:-1; aspect-ratio:1/1; }
+    .scrollcue { display:none; }
+    .story.is-follow .stage-grid { display:block; }
+    .story.is-follow .stage { position:sticky; top:var(--head); height:38svh; z-index:2; background:var(--stage-bg,#0d1219); margin:0 calc(-1 * var(--pad)); }
+    .story.is-follow .chaps { gap:0; }
+    .story.is-follow .chap { min-height:52svh; display:flex; flex-direction:column; justify-content:flex-start; padding-top:2.25rem; }
+    header nav a:not(.cta) { display:none; }
+  }
+
+  /* gallery */
+  .gallery { background:var(--bg); padding:5rem 0 4rem; }
+  .gallery .head { padding:0 var(--pad); max-width:70rem; }
+  .gallery h2 { font-size:clamp(2rem,1rem + 3.4vw,4rem); line-height:1.05; margin:.75rem 0 0; }
+  .track { display:flex; gap:1.25rem; padding:2.5rem var(--pad); overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding-inline:var(--pad); scrollbar-width:thin; }
+  .card { flex:0 0 min(78vw,26rem); scroll-snap-align:start; }
+  .card .art { aspect-ratio:4/5; border-radius:6px; position:relative; overflow:hidden; background:var(--bg-g); }
+  .card .art::after { content:""; position:absolute; inset:auto 0 0 0; height:50%; background:linear-gradient(transparent, rgb(0 0 0 / .55)); }
+  .card .art .tag { position:absolute; top:.75rem; left:.75rem; z-index:1; color:#fff; background:rgb(0 0 0 / .4); }
+  .card h3 { font-size:1.5rem; margin:1rem 0 .25rem; } .card p { color:var(--muted); font-size:1rem; }
+  .gallery.is-h { height:320svh; padding:0; }
+  .gallery.is-h .stage-h { position:sticky; top:0; height:100svh; display:flex; flex-direction:column; justify-content:center; overflow:hidden; padding-top:calc(var(--head) + 2.5rem); }
+  .gallery.is-h .track { overflow:visible; scroll-snap-type:none; will-change:transform; width:max-content; }
+  .gallery.is-h .card { flex-basis:min(30vw,26rem); }
+  .gallery.is-h .card .art { aspect-ratio:5/6; }
+  .gbar { display:none; margin:0 var(--pad); height:2px; background:#2b251d; }
+  .gallery.is-h .gbar { display:block; } .gbar i { display:block; height:100%; background:var(--amber); transform:scaleX(0); transform-origin:0 50%; }
+
+  /* statement */
+  .statement-sec { padding:9rem var(--pad); background:#100d09; }
+  .statement { max-width:62rem; margin:0 auto; font:500 clamp(2rem,1rem + 4.2vw,4.75rem)/1.12 var(--display); letter-spacing:-.02em; }
+
+  /* specs + waitlist */
+  .specs { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(2rem,6vw,6rem); padding:6rem var(--pad); max-width:84rem; margin:0 auto; }
+  .specs h2 { font-size:clamp(2rem,1rem + 3.2vw,3.75rem); line-height:1.05; margin:.75rem 0 1rem; }
+  dl.spec { margin:0; border-top:1px solid var(--line); } dl.spec div { display:grid; grid-template-columns:9rem 1fr; gap:1rem; padding:1rem 0; border-bottom:1px solid var(--line); }
+  dl.spec dt { color:var(--muted); } dl.spec dd { margin:0; }
+  form.wait { margin-top:1.75rem; display:grid; gap:.75rem; max-width:28rem; }
+  form.wait label { font-weight:600; }
+  form.wait input { min-height:3rem; padding:0 1rem; border-radius:4px; border:1px solid #6b6253; background:#15110c; color:var(--paper); font:1rem var(--text); }
+  form.wait input[aria-invalid="true"] { border-color:#ff8a7a; }
+  .msg { min-height:1.5rem; font-size:.9375rem; } .msg.err { color:#ff9d8f; } .msg.ok { color:#8fe0a8; }
+  @media (max-width:60rem) { .specs { grid-template-columns:1fr; } dl.spec div { grid-template-columns:7rem 1fr; } }
+  footer { padding:3rem var(--pad) 4rem; border-top:1px solid var(--line); display:flex; flex-wrap:wrap; gap:1rem 2rem; justify-content:space-between; color:var(--muted); font-size:.9375rem; }
+
+  @media (prefers-reduced-motion: reduce) { * { scroll-behavior:auto !important; } .btn, header nav a { transition:none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<header class="top">
+  <a class="brand" href="#top">Lumen</a>
+  <nav aria-label="Primary">
+    <a href="#story">The day</a><a href="#gallery">Scenes</a><a href="#specs">Specs</a><a class="cta" href="#waitlist">Join waitlist</a>
+  </nav>
+</header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="stop-g" style="stop-opacity:.95"/><stop offset="1" class="stop-g" style="stop-opacity:0"/></linearGradient>
+    <radialGradient id="pool"><stop offset="0" class="stop-g" style="stop-opacity:.9"/><stop offset="1" class="stop-g" style="stop-opacity:0"/></radialGradient>
+    <symbol id="lamp-art" viewBox="0 0 400 500">
+      <ellipse cx="200" cy="452" rx="170" ry="26" fill="url(#pool)" style="opacity:var(--o)"/>
+      <polygon points="150,128 250,128 362,452 38,452" fill="url(#cone)" style="opacity:calc(var(--o) * .7)"/>
+      <ellipse cx="200" cy="470" rx="64" ry="9" fill="#050403"/>
+      <rect x="140" y="458" width="120" height="14" rx="7" fill="#2a241b"/>
+      <path d="M200 458 L200 300 L120 190" fill="none" stroke="#7a6d58" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="200" cy="300" r="10" fill="#3a3326"/><circle cx="120" cy="190" r="9" fill="#3a3326"/>
+      <path d="M92 112 L216 100 L238 168 L100 186 Z" fill="#14100b" stroke="#7a6d58" stroke-width="3" stroke-linejoin="round" transform="rotate(-8 165 140)"/>
+      <ellipse cx="170" cy="173" rx="62" ry="7" fill="var(--glow)" style="opacity:var(--o)" transform="rotate(-8 165 140)"/>
+    </symbol>
+  </defs>
+</svg>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="h1">
+    <div>
+      <p class="eyebrow">Fictional product · layout test</p>
+      <h1 id="h1" style="margin-top:1.25rem"><span class="line"><span>Light that</span></span><span class="line"><span><em>follows</em> your day.</span></span></h1>
+      <p class="lede">Lumen is a desk lamp that shifts from crisp morning focus to a low amber glow at night, so your eyes and your evening agree.</p>
+      <div class="actions"><a class="btn" href="#waitlist">Join the waitlist</a><a class="btn ghost" href="#story">See how a day looks</a></div>
+    </div>
+    <div class="lamp-wrap lamp" aria-hidden="true"><svg viewBox="0 0 400 500"><use href="#lamp-art"/></svg></div>
+    <p class="scrollcue" aria-hidden="true"><i></i>Scroll</p>
+  </section>
+
+  <section class="story" id="story" aria-labelledby="story-h">
+    <div class="intro"><p class="eyebrow">One lamp, three moods</p><h2 id="story-h">From first coffee to last page.</h2></div>
+    <div class="stage-grid">
+      <div class="stage lamp" id="stage" aria-hidden="true"><svg viewBox="0 0 400 500"><use href="#lamp-art"/></svg></div>
+      <div class="chaps">
+        <article class="chap" data-i="0"><p class="eyebrow">01 · Morning</p><h3>Focus</h3><p>Cool, bright white to wake the room up and keep a screen-heavy morning sharp.</p><span class="kelvin" style="--c:#cfe3ff"><i></i>5000K design target <span class="tag">illustrative</span></span></article>
+        <article class="chap" data-i="1"><p class="eyebrow">02 · Afternoon</p><h3>Relax</h3><p>Softer, warmer light as the day settles, easier on long reading and slower work.</p><span class="kelvin" style="--c:#ffc27a"><i></i>2700K design target <span class="tag">illustrative</span></span></article>
+        <article class="chap" data-i="2"><p class="eyebrow">03 · Night</p><h3>Wind down</h3><p>A low amber glow with almost no blue, so winding down actually feels like winding down.</p><span class="kelvin" style="--c:#ff8a3a"><i></i>1800K design target <span class="tag">illustrative</span></span></article>
+      </div>
+      <div class="dots" aria-hidden="true"><span class="on"></span><span></span><span></span><b id="count" style="margin-left:.6rem;font-weight:600">01 / 03</b></div>
+    </div>
+  </section>
+
+  <section class="gallery" id="gallery" aria-labelledby="gal-h">
+    <div class="stage-h">
+      <div class="head"><p class="eyebrow">Scenes</p><h2 id="gal-h">Five places it could live.</h2></div>
+      <div class="track" id="track" tabindex="0" role="group" aria-label="Scenes, scroll horizontally">
+        <article class="card"><div class="art" style="--bg-g:linear-gradient(160deg,#3b2a14,#0e0a05)"><span class="tag">Placeholder image</span></div><h3>The writing desk</h3><p>Warm pool of light on paper. Replace with a real photograph.</p></article>
+        <article class="card"><div class="art" style="--bg-g:linear-gradient(160deg,#16283d,#080b10)"><span class="tag">Placeholder image</span></div><h3>The studio bench</h3><p>Cool, even light for detail work. Replace with a real photograph.</p></article>
+        <article class="card"><div class="art" style="--bg-g:linear-gradient(160deg,#3a1c12,#0d0605)"><span class="tag">Placeholder image</span></div><h3>The reading nook</h3><p>Low amber glow at the end of the day. Replace with a real photograph.</p></article>
+        <article class="card"><div class="art" style="--bg-g:linear-gradient(160deg,#233a2a,#07100a)"><span class="tag">Placeholder image</span></div><h3>The kitchen table</h3><p>Shared space, shared light. Replace with a real photograph.</p></article>
+        <article class="card"><div class="art" style="--bg-g:linear-gradient(160deg,#3a3320,#0f0d07)"><span class="tag">Placeholder image</span></div><h3>The night stand</h3><p>Dimmed to almost nothing. Replace with a real photograph.</p></article>
+      </div>
+      <div class="gbar" aria-hidden="true"><i id="gbar"></i></div>
+    </div>
+  </section>
+
+  <section class="statement-sec" aria-label="Statement">
+    <p class="statement" id="statement">Good light is the quietest design decision in a room, and the one your body notices first.</p>
+  </section>
+
+  <section class="specs" id="specs" aria-labelledby="specs-h">
+    <div>
+      <p class="eyebrow">Specs</p><h2 id="specs-h">What we are designing toward.</h2>
+      <p style="color:var(--muted)"><span class="tag">Placeholder</span> These values are illustrative design targets for the layout test, not product claims.</p>
+      <dl class="spec" style="margin-top:1.75rem">
+        <div><dt>Light</dt><dd>Tunable white LED, 1800–5000K target range</dd></div>
+        <div><dt>Control</dt><dd>Touch ring on the base; app planned</dd></div>
+        <div><dt>Arm</dt><dd>Two-joint balanced arm, weighted base</dd></div>
+        <div><dt>Power</dt><dd>Low-voltage adapter, details to be confirmed</dd></div>
+      </dl>
+    </div>
+    <div id="waitlist" tabindex="-1">
+      <p class="eyebrow">Waitlist</p><h2 style="font-size:clamp(2rem,1rem + 3.2vw,3.75rem);line-height:1.05;margin:.75rem 0 1rem">Be first to turn it on.</h2>
+      <p style="color:var(--muted)">This is a layout test: the form validates in the browser and sends nothing anywhere.</p>
+      <form class="wait" id="wait" novalidate>
+        <label for="email">Email address</label>
+        <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" aria-describedby="email-msg">
+        <button class="btn" type="submit">Notify me</button>
+        <p class="msg" id="email-msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</main>
+<footer><span>© Lumen — fictional product for a design-engineering test.</span><a href="#top">Back to top ↑</a></footer>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  // ---- form (works without motion) ----
+  const form = $('#wait'), email = $('#email'), msg = $('#email-msg');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const v = email.value.trim(), ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+    email.setAttribute('aria-invalid', String(!ok));
+    msg.className = 'msg ' + (ok ? 'ok' : 'err');
+    msg.textContent = ok ? 'Thanks. This demo stored nothing, but the success state works.' : 'Enter an email address like you@example.com.';
+    if (!ok) email.focus();
+  });
+  email.addEventListener('input', () => { if (email.getAttribute('aria-invalid') === 'true') { email.setAttribute('aria-invalid', 'false'); msg.textContent = ''; } });
+
+  window.__lumen = { reduced: reduce, lenis: false, mode: 'static', chapter: 0 };
+  if (reduce || !window.gsap) return;                       // static, fully readable page
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  // ---- smooth scroll: Lenis driven by GSAP's ticker (autoRaf:false) ----
+  const lenis = new Lenis({ autoRaf: false, lerp: .1 });
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add((t) => lenis.raf(t * 1000));
+  gsap.ticker.lagSmoothing(0);
+  window.__lumen.lenis = true; window.__lenis = lenis;
+  $$('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
+    const t = $(a.getAttribute('href')); if (!t) return;
+    e.preventDefault(); lenis.scrollTo(t, { offset: a.getAttribute('href') === '#top' ? 0 : -64, duration: 1.2 });
+    t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: true });
+  }));
+
+  // ---- progress ----
+  gsap.to('#progress', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: .2 } });
+
+  // ---- hero ----
+  gsap.from('.hero h1 .line > span', { yPercent: 110, duration: 1.1, ease: 'power4.out', stagger: .12 });
+  gsap.from('.hero .lede, .hero .actions', { opacity: 0, y: 18, duration: .9, ease: 'power3.out', delay: .5, stagger: .1 });
+  gsap.from('.hero .lamp-wrap', { opacity: 0, scale: .96, duration: 1.4, ease: 'power3.out', delay: .2 });
+  const hero = $('.hero');
+  if (matchMedia('(pointer: fine)').matches) {                                   // light follows the cursor
+    const qx = gsap.quickTo(hero, '--mx', { duration: .7, ease: 'power3' }), qy = gsap.quickTo(hero, '--my', { duration: .7, ease: 'power3' });
+    hero.addEventListener('pointermove', (e) => { const r = hero.getBoundingClientRect(); qx(e.clientX - r.left); qy(e.clientY - r.top); });
+  }
+
+  // ---- chapters ----
+  const MODES = [
+    { glow: '#cfe3ff', o: .8, bg: '#0d1219' },
+    { glow: '#ffc27a', o: .6, bg: '#15100a' },
+    { glow: '#ff8a3a', o: .38, bg: '#180b06' },
+  ];
+  const root = document.documentElement, story = $('#story'), chaps = $$('.chap'), dots = $$('.dots span'), count = $('#count');
+  const setUi = (i) => { dots.forEach((d, k) => d.classList.toggle('on', k === i)); count.textContent = `0${i + 1} / 03`; window.__lumen.chapter = i; };
+  const setMode = (i, d = .8) => { const m = MODES[i]; gsap.to(root, { '--glow': m.glow, '--o': m.o, duration: d, ease: 'power2.out', overwrite: 'auto' }); gsap.to(story, { '--stage-bg': m.bg, duration: d, ease: 'power2.out', overwrite: 'auto' }); };
+  story.style.setProperty('--stage-bg', MODES[0].bg);
+
+  const mm = gsap.matchMedia();
+  mm.add('(min-width: 60.0625rem)', () => {
+    window.__lumen.mode = 'sticky';
+    story.classList.add('is-sticky');
+    const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: story, start: 'top top', end: 'bottom bottom', scrub: .6, onUpdate: (s) => setUi(Math.min(2, Math.floor(s.progress * 3 + .0001))) } });
+    tl.to({}, { duration: 3 }, 0);
+    chaps.forEach((c, i) => {
+      if (i > 0) tl.fromTo(c, { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: .22 }, i);
+      if (i < 2) {
+        tl.to(c, { opacity: 0, y: -36, duration: .2 }, i + .8);
+        tl.to(root, { '--glow': MODES[i + 1].glow, '--o': MODES[i + 1].o, duration: .3 }, i + .78);
+        tl.to(story, { '--stage-bg': MODES[i + 1].bg, duration: .3 }, i + .78);
+      }
+    });
+    return () => { story.classList.remove('is-sticky'); gsap.set([chaps, story], { clearProps: 'all' }); gsap.set(root, { '--glow': MODES[0].glow, '--o': MODES[0].o }); story.style.setProperty('--stage-bg', MODES[0].bg); };
+  });
+  mm.add('(max-width: 60rem)', () => {                                             // re-authored: lamp stays on top, chapters scroll under it
+    window.__lumen.mode = 'follow';
+    story.classList.add('is-follow');
+    const trig = chaps.map((c, i) => ScrollTrigger.create({ trigger: c, start: 'top 72%', end: 'bottom 72%', onToggle: (s) => { if (s.isActive) { setMode(i); setUi(i); } } }));
+    return () => { story.classList.remove('is-follow'); trig.forEach((t) => t.kill()); gsap.set(story, { clearProps: 'all' }); gsap.set(root, { '--glow': MODES[0].glow, '--o': MODES[0].o }); story.style.setProperty('--stage-bg', MODES[0].bg); };
+  });
+
+  // ---- horizontal gallery (sticky + scrubbed translate; native scroll-snap row below 60rem) ----
+  const gal = $('#gallery'), track = $('#track'), gbar = $('#gbar');
+  mm.add('(min-width: 60.0625rem)', () => {
+    gal.classList.add('is-h');
+    const dist = () => Math.max(0, track.scrollWidth - innerWidth);
+    const size = () => { gal.style.height = (innerHeight + dist()) + 'px'; };
+    size(); ScrollTrigger.addEventListener('refreshInit', size);
+    gsap.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: gal, start: 'top top', end: 'bottom bottom', scrub: true, invalidateOnRefresh: true } });
+    gsap.to(gbar, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: gal, start: 'top top', end: 'bottom bottom', scrub: true } });
+    return () => { gal.classList.remove('is-h'); gal.style.height = ''; ScrollTrigger.removeEventListener('refreshInit', size); gsap.set([track, gbar], { clearProps: 'all' }); };
+  });
+
+  // ---- statement: words light up as you read ----
+  const st = $('#statement'); const text = st.textContent.trim();
+  // real text stays in the accessibility tree; the per-word copy is decorative. Unlit words use a readable
+  // grey (4.5:1+) rather than low opacity, so the unscrolled state still passes contrast.
+  st.innerHTML = `<span style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap">${text}</span><span aria-hidden="true">` + text.split(/\s+/).map((w) => `<span class="w">${w}</span>`).join(' ') + '</span>';
+  st.style.position = 'relative';
+  gsap.fromTo($$('.w', st), { color: '#958c7c' }, { color: '#f3ead8', ease: 'none', stagger: .1, scrollTrigger: { trigger: st, start: 'top 80%', end: 'bottom 50%', scrub: true } });
+
+  document.fonts?.ready.then(() => ScrollTrigger.refresh());
+  addEventListener('load', () => ScrollTrigger.refresh());
+})();
+</script>
+</body>
+</html>

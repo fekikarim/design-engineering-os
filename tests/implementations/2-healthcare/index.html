@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book an appointment · Meridian Clinic (test implementation)</title>
+<meta name="description" content="Appointment booking for a medical clinic. Test implementation: all clinic details, dates and availability are placeholders.">
+<link rel="icon" href="data:,">
+<style>
+  /* Healthcare: calm, high contrast (body text >= 7:1), large targets, one task per screen, motion only to orient. */
+  :root { --bg:#ffffff; --bg-subtle:#eef3f8; --text:#0e1217; --text-muted:#35404c; --border:#6b7886; --brand:#0b4f8a; --brand-d:#083b69; --on-brand:#ffffff; --danger:#8f1d16; --ok:#14602e; --focus:#0b4f8a; --radius:12px; --target:3.25rem; --fs:1; }
+  :root[data-contrast="high"] { --bg:#000; --bg-subtle:#111; --text:#fff; --text-muted:#e6e6e6; --border:#fff; --brand:#ffe14d; --brand-d:#ffd400; --on-brand:#000; --danger:#ff9a93; --ok:#8cf0a8; --focus:#ffe14d; }
+  *,*::before,*::after { box-sizing: border-box; }
+  html { font-size: calc(100% * var(--fs)); }
+  body { margin:0; background:var(--bg); color:var(--text); font:1.125rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  a { color: var(--brand); } :root[data-contrast="high"] a { color: var(--brand); }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  .skip { position:absolute; left:-999px; } .skip:focus { left:1rem; top:1rem; background:var(--bg); padding:.75rem 1rem; z-index:99; border:2px solid var(--text); }
+  .wrap { max-width: 44rem; margin: 0 auto; padding: 0 1.25rem; }
+  .urgent { background: var(--bg-subtle); border-bottom: 3px solid var(--danger); }
+  .urgent .wrap { padding-block: .75rem; font-size: 1rem; }
+  header.site { border-bottom: 1px solid var(--border); }
+  header.site .wrap { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.75rem; padding-block: 1rem; }
+  .logo { font-weight:750; font-size:1.25rem; display:flex; gap:.6rem; align-items:center; } .logo i { width:1.5rem; height:1.5rem; border-radius:7px; background:var(--brand); display:block; }
+  .a11y { display:flex; gap:.5rem; align-items:center; flex-wrap:wrap; font-size:1rem; }
+  .a11y button { font:inherit; font-weight:650; min-height:2.75rem; min-width:2.75rem; padding:0 .75rem; border:2px solid var(--border); background:var(--bg); color:var(--text); border-radius:10px; cursor:pointer; }
+  .a11y button[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+  h1 { font-size: clamp(1.75rem, 1.4rem + 1.6vw, 2.25rem); line-height:1.2; margin:1.75rem 0 .5rem; } h1:focus { outline:none; }
+  .lede { margin:0 0 1.5rem; color:var(--text-muted); }
+  /* progress */
+  .progress { margin: 0 0 1.75rem; }
+  .progress ol { display:grid; grid-template-columns:repeat(3,1fr); gap:.5rem; padding:0; margin:0; list-style:none; }
+  .progress li { border-top: 6px solid var(--border); padding-top:.5rem; font-size:1rem; color:var(--text-muted); transition: border-color 240ms cubic-bezier(.23,1,.32,1); }
+  .progress li[data-state="done"] { border-color: var(--ok); color: var(--text); } .progress li[aria-current="step"] { border-color: var(--brand); color: var(--text); font-weight:700; }
+  .progress li[data-state="done"] .tick::before { content:"✓ "; color:var(--ok); }
+  /* form parts */
+  .step { animation: in 220ms cubic-bezier(.23,1,.32,1); } .step[hidden] { display:none; }
+  @keyframes in { from { transform:translateY(8px); } }
+  .field { margin-bottom:1.5rem; } label, legend { display:block; font-weight:650; margin-bottom:.25rem; } legend { padding:0; }
+  .hint { color:var(--text-muted); font-size:1rem; margin:0 0 .5rem; font-weight:400; }
+  input[type=text], input[type=tel], input[type=email], select { width:100%; min-height:var(--target); font:inherit; padding:.5rem .875rem; border:2px solid var(--border); border-radius:var(--radius); background:var(--bg); color:var(--text); transition: border-color 160ms ease; }
+  input:hover, select:hover { border-color: var(--text); }
+  .field[data-invalid="true"] input { border-color:var(--danger); border-width:3px; }
+  .error { display:none; align-items:flex-start; gap:.5rem; color:var(--danger); font-weight:650; margin:.4rem 0 0; } .error::before { content:"!"; flex:none; display:grid; place-items:center; width:1.4rem; height:1.4rem; border-radius:50%; background:var(--danger); color:var(--bg); font-size:.9rem; margin-top:.15rem; }
+  .field[data-invalid="true"] .error { display:flex; }
+  .good { display:none; color:var(--ok); font-weight:650; margin:.4rem 0 0; } .field[data-valid="true"] .good { display:block; }
+  fieldset { border:0; padding:0; margin:0 0 1.5rem; min-width:0; }
+  .choices { display:grid; gap:.75rem; }
+  .choice { display:flex; align-items:center; gap:.9rem; min-height:var(--target); padding:.6rem 1rem; border:2px solid var(--border); border-radius:var(--radius); font-weight:550; margin:0; cursor:pointer; transition: border-color 160ms ease, background-color 160ms ease; }
+  .choice:hover { border-color: var(--text); }
+  .choice input { width:1.5rem; height:1.5rem; accent-color: var(--brand); flex:none; margin:0; }
+  .choice:has(input:checked) { border-color:var(--brand); border-width:3px; background:var(--bg-subtle); }
+  .choice:has(input:focus-visible) { outline:3px solid var(--focus); outline-offset:3px; }
+  /* date strip + slots */
+  .days { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(5.25rem,1fr); gap:.5rem; overflow-x:auto; padding:.25rem .25rem .75rem; scroll-snap-type:x proximity; }
+  .day { scroll-snap-align:start; text-align:center; flex-direction:column; justify-content:center; gap:.1rem; padding:.5rem; min-height:4.5rem; } .day b { font-size:1.375rem; line-height:1; } .day small { font-size:.9375rem; color:var(--text-muted); font-weight:600; }
+  .slots { display:grid; grid-template-columns:repeat(auto-fill,minmax(8rem,1fr)); gap:.75rem; }
+  .slot { justify-content:center; text-align:center; font-variant-numeric:tabular-nums; } .slot:has(input:disabled) { opacity:1; border-style:dashed; color:var(--text-muted); cursor:not-allowed; text-decoration:line-through; }
+  .slot input, .day input { position:absolute; opacity:0; width:1px; height:1px; } .slot, .day { position:relative; }
+  .slot:has(input:checked)::after, .day:has(input:checked)::after { content:"✓"; position:absolute; top:.35rem; right:.6rem; color:var(--brand); font-weight:800; }
+  .day:has(input:checked)::after { top:-.6rem; right:-.35rem; width:1.5rem; height:1.5rem; display:grid; place-items:center; border-radius:50%; background:var(--brand); color:var(--on-brand); font-size:.9rem; }
+  .none { padding:1rem; border:2px dashed var(--border); border-radius:var(--radius); color:var(--text-muted); }
+  /* review */
+  .review { border:2px solid var(--border); border-radius:var(--radius); padding:0; margin:0 0 1.5rem; overflow:hidden; }
+  .review div { display:grid; grid-template-columns:9rem 1fr auto; gap:.5rem 1rem; padding:.9rem 1.1rem; align-items:center; } .review div + div { border-top:1px solid var(--border); } .review dt { color:var(--text-muted); } .review dd { margin:0; font-weight:650; overflow-wrap:anywhere; }
+  .link { font:inherit; background:none; border:0; color:var(--brand); text-decoration:underline; cursor:pointer; min-height:2.75rem; padding:0 .5rem; font-weight:650; }
+  .consent { display:flex; gap:.9rem; align-items:flex-start; margin-bottom:1.5rem; font-weight:500; } .consent input { width:1.5rem; height:1.5rem; margin-top:.2rem; accent-color:var(--brand); flex:none; }
+  /* summary + actions */
+  .errsum { border:3px solid var(--danger); border-radius:var(--radius); padding:1rem 1.25rem; margin-bottom:1.5rem; } .errsum[hidden] { display:none; } .errsum h2 { font-size:1.125rem; margin:0 0 .5rem; color:var(--danger); } .errsum ul { margin:0; padding-left:1.25rem; } .errsum:focus { outline: 3px solid var(--focus); }
+  .row { display:flex; gap:.75rem; flex-wrap:wrap; margin-top:1.25rem; }
+  .btn { min-height:var(--target); padding:.5rem 1.5rem; border-radius:var(--radius); font:inherit; font-weight:700; border:2px solid var(--brand); background:var(--brand); color:var(--on-brand); cursor:pointer; transition: background-color 160ms ease, transform 160ms cubic-bezier(.23,1,.32,1); }
+  .btn:hover { background:var(--brand-d); border-color:var(--brand-d); } .btn:active { transform:scale(.98); }
+  .btn.secondary { background:var(--bg); color:var(--brand); } .btn.secondary:hover { background:var(--bg-subtle); }
+  .done { text-align:left; border:3px solid var(--ok); border-radius:var(--radius); padding:1.5rem; } .done h2 { margin:0 0 .5rem; color:var(--ok); }
+  .tag { display:inline-block; font:700 .8125rem ui-monospace, monospace; letter-spacing:.04em; text-transform:uppercase; border:2px dashed var(--text-muted); color:var(--text-muted); padding:.1rem .4rem; border-radius:4px; }
+  footer.site { color:var(--text-muted); border-top:1px solid var(--border); margin-top:3rem; padding-block:1.5rem; font-size:1rem; }
+  @media (max-width:36rem) { .review div { grid-template-columns:1fr auto; } .review dt { grid-column:1 / -1; } .row .btn { flex:1 1 100%; } }
+  @media (prefers-reduced-motion: reduce) { .step { animation:none; } * { transition-duration:1ms !important; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<aside class="urgent" aria-label="Emergency notice"><div class="wrap"><strong>If this is an emergency, call your local emergency number now.</strong> Do not use this form for urgent symptoms.</div></aside>
+<header class="site"><div class="wrap">
+  <span class="logo"><i aria-hidden="true"></i>Meridian Clinic</span>
+  <div class="a11y" role="group" aria-label="Display options">
+    <span id="ts-l">Text size</span>
+    <button type="button" id="ts-minus" aria-label="A−, make text smaller">A−</button><button type="button" id="ts-plus" aria-label="A+, make text larger">A+</button>
+    <button type="button" id="hc" aria-pressed="false">High contrast</button>
+  </div>
+</div></header>
+
+<main id="main" class="wrap">
+  <h1 id="h" tabindex="-1">Book an appointment</h1>
+  <p class="lede" id="lede">It takes about two minutes. You can change or cancel your appointment later. <a href="tel:+10000000000">Prefer to call? [clinic phone number]</a></p>
+
+  <nav class="progress" aria-label="Progress">
+    <ol id="progress">
+      <li aria-current="step" data-state="current"><span class="tick">1. Your details</span></li>
+      <li data-state="todo"><span class="tick">2. Choose a time</span></li>
+      <li data-state="todo"><span class="tick">3. Confirm</span></li>
+    </ol>
+    <p class="sr" role="status" id="live"></p>
+  </nav>
+
+  <div class="errsum" id="errsum" role="alert" tabindex="-1" hidden><h2 id="errsum-h">Please fix these before continuing</h2><ul id="errlist"></ul></div>
+
+  <form id="f" novalidate aria-describedby="privacy">
+    <section class="step" id="s1" aria-labelledby="s1h">
+      <h2 id="s1h" class="sr">Step 1 of 3: your details</h2>
+      <div class="field"><label for="name">Full name</label><input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-err"><p class="error" id="name-err">Enter your full name so we can find your record.</p><p class="good">Looks good.</p></div>
+      <div class="field"><label for="phone">Phone number</label><p class="hint" id="phone-hint">We only use this to confirm your appointment.</p><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="phone-hint phone-err"><p class="error" id="phone-err">Enter a phone number with at least 7 digits, for example 555 0100.</p><p class="good">Looks good.</p></div>
+      <fieldset><legend>What do you need to see us about?</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="reason" value="General check-up" checked> General check-up</label>
+          <label class="choice"><input type="radio" name="reason" value="Follow-up visit"> Follow-up visit</label>
+          <label class="choice"><input type="radio" name="reason" value="Discuss test results"> Discuss test results</label>
+          <label class="choice"><input type="radio" name="reason" value="Something else"> Something else</label>
+        </div>
+      </fieldset>
+      <p id="privacy" class="hint">Your details are shared only with the clinic team and are not stored by this test page. Read our <a href="#">privacy notice</a>.</p>
+    </section>
+
+    <section class="step" id="s2" aria-labelledby="s2h" hidden>
+      <h2 id="s2h" class="sr">Step 2 of 3: choose a time</h2>
+      <p class="hint"><span class="tag">Placeholder availability</span> Real times come from the clinic's booking system.</p>
+      <fieldset><legend>Pick a day</legend><div class="days" id="days" role="radiogroup" aria-label="Day"></div></fieldset>
+      <fieldset><legend id="slots-l">Pick a time</legend><div class="slots" id="slots" role="radiogroup" aria-labelledby="slots-l"></div><p class="error" id="slot-err" style="margin-top:.75rem">Choose a day and a time to continue.</p></fieldset>
+      <fieldset><legend>Appointment type</legend><div class="choices"><label class="choice"><input type="radio" name="mode" value="In person" checked> In person</label><label class="choice"><input type="radio" name="mode" value="Phone call"> Phone call</label></div></fieldset>
+    </section>
+
+    <section class="step" id="s3" aria-labelledby="s3h" hidden>
+      <h2 id="s3h" class="sr">Step 3 of 3: confirm</h2>
+      <p>Check your details. You can change anything before you confirm.</p>
+      <dl class="review" id="review"></dl>
+      <label class="consent"><input type="checkbox" id="consent" aria-describedby="consent-err"><span>Send me an SMS reminder the day before. <span class="hint" style="display:block;margin:0">Optional. Standard message rates may apply.</span></span></label>
+    </section>
+
+    <div class="row" id="actions"><button class="btn secondary" type="button" id="back" hidden>Back</button><button class="btn" type="submit" id="next">Continue to choose a time</button></div>
+  </form>
+
+  <section class="done" id="done" hidden tabindex="-1" aria-labelledby="done-h">
+    <h2 id="done-h">Appointment requested</h2>
+    <p id="done-text"></p>
+    <p class="hint"><span class="tag">Test page</span> Nothing was sent. A real service would show a reference number and send a confirmation here.</p>
+    <div class="row"><button class="btn secondary" type="button" id="again">Book another</button></div>
+  </section>
+</main>
+<footer class="site"><div class="wrap">Sample screen for design testing. Opening hours, address, phone number and availability are placeholders to be supplied by the clinic.</div></footer>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const state = (window.__clinic = { step: 1, day: null, slot: null });
+  const steps = [$('#s1'), $('#s2'), $('#s3')], tick = $$('#progress li');
+  const TITLES = ['Book an appointment', 'Choose a time', 'Check and confirm'];
+  const NEXT = ['Continue to choose a time', 'Review your booking', 'Confirm appointment'];
+
+  /* ---- display options (text size, contrast) ---- */
+  let fs = 1; const setFs = (v) => { fs = Math.min(1.375, Math.max(.875, v)); document.documentElement.style.setProperty('--fs', fs); };
+  $('#ts-plus').addEventListener('click', () => setFs(fs + .125)); $('#ts-minus').addEventListener('click', () => setFs(fs - .125));
+  $('#hc').addEventListener('click', (e) => { const on = e.currentTarget.getAttribute('aria-pressed') !== 'true'; e.currentTarget.setAttribute('aria-pressed', on); on ? document.documentElement.dataset.contrast = 'high' : delete document.documentElement.dataset.contrast; });
+
+  /* ---- validation: on blur and on submit, summary with links, never colour alone ---- */
+  const RULES = { name: (v) => v.trim().length > 1, phone: (v) => v.replace(/\D/g, '').length >= 7 };
+  const check = (id, show = true) => { const el = $('#' + id), box = el.closest('.field'), ok = RULES[id](el.value); if (show) { box.dataset.invalid = !ok; box.dataset.valid = ok; el.setAttribute('aria-invalid', !ok); } return ok; };
+  ['name', 'phone'].forEach((id) => { $('#' + id).addEventListener('blur', () => $('#' + id).value && check(id)); $('#' + id).addEventListener('input', () => { if ($('#' + id).closest('.field').dataset.invalid === 'true') check(id); }); });
+  const showErrors = (list) => { const box = $('#errsum'); if (!list.length) { box.hidden = true; return; } $('#errlist').innerHTML = list.map(([id, m]) => `<li><a href="#${id}">${m}</a></li>`).join(''); box.hidden = false; box.focus(); $$('#errlist a').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); $(a.getAttribute('href')).focus(); })); };
+
+  /* ---- sample availability (deterministic; a real service supplies this) ---- */
+  const base = new Date(2025, 5, 30), DAYS = Array.from({ length: 8 }, (_, i) => { const d = new Date(base); d.setDate(base.getDate() + i + 1); return d; }).filter((d) => d.getDay() % 6 !== 0);
+  const TIMES = ['09:00', '09:30', '10:00', '10:30', '11:15', '13:30', '14:00', '15:15', '16:00'];
+  const taken = (di, ti) => (di * 3 + ti * 5) % 4 === 0;
+  $('#days').innerHTML = DAYS.map((d, i) => `<label class="choice day"><input type="radio" name="day" value="${i}"><small>${d.toLocaleDateString('en', { weekday: 'short' })}</small><b>${d.getDate()}</b><small>${d.toLocaleDateString('en', { month: 'short' })}</small></label>`).join('');
+  const drawSlots = () => { const di = state.day; $('#slots').innerHTML = di === null ? '<p class="none">Pick a day to see available times.</p>' : TIMES.map((t, ti) => `<label class="choice slot"><input type="radio" name="slot" value="${t}" ${taken(di, ti) ? 'disabled' : ''}>${t}${taken(di, ti) ? '<span class="sr"> unavailable</span>' : ''}</label>`).join(''); };
+  drawSlots();
+  $('#days').addEventListener('change', (e) => { state.day = +e.target.value; state.slot = null; drawSlots(); $('#slot-err').style.display = 'none'; });
+  $('#slots').addEventListener('change', (e) => { state.slot = e.target.value; $('#slot-err').style.display = 'none'; });
+  /* arrow keys across a radio grid feel native; browsers already handle radios, we only skip disabled ones */
+
+  /* ---- wizard ---- */
+  const live = $('#live');
+  function go(n, moveFocus = true) {
+    state.step = n; steps.forEach((s, i) => (s.hidden = i !== n - 1));
+    tick.forEach((li, i) => { li.removeAttribute('aria-current'); li.dataset.state = i < n - 1 ? 'done' : i === n - 1 ? 'current' : 'todo'; if (i === n - 1) li.setAttribute('aria-current', 'step'); });
+    $('#back').hidden = n === 1; $('#next').textContent = NEXT[n - 1]; $('#h').textContent = TITLES[n - 1]; $('#lede').hidden = n !== 1; live.textContent = `Step ${n} of 3: ${TITLES[n - 1]}`;
+    if (n === 3) fillReview();
+    $('#errsum').hidden = true; if (moveFocus) { $('#h').focus(); scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); }
+  }
+  const slotText = () => { if (state.day === null || !state.slot) return '—'; return DAYS[state.day].toLocaleDateString('en', { weekday: 'long', month: 'long', day: 'numeric' }) + ' at ' + state.slot; };
+  function fillReview() {
+    const rows = [['Name', $('#name').value.trim(), 1, '#name'], ['Phone', $('#phone').value.trim(), 1, '#phone'], ['Reason', $('input[name=reason]:checked').value, 1, 'input[name=reason]:checked'], ['When', slotText(), 2, '#days input:checked'], ['Type', $('input[name=mode]:checked').value, 2, 'input[name=mode]:checked']];
+    $('#review').innerHTML = rows.map(([k, v, st, sel]) => `<div><dt>${k}</dt><dd></dd><dd><button class="link" type="button" data-st="${st}" data-sel="${sel}">Change<span class="sr"> ${k.toLowerCase()}</span></button></dd></div>`).join('');
+    $$('#review div').forEach((d, i) => ($$('dd', d)[0].textContent = rows[i][1]));
+    $$('#review .link').forEach((b) => b.addEventListener('click', () => { go(+b.dataset.st, false); ($(b.dataset.sel) || $('#h')).focus(); }));
+  }
+  $('#back').addEventListener('click', () => go(state.step - 1));
+  $('#f').addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (state.step === 1) { const bad = [['name', 'Enter your full name'], ['phone', 'Enter a phone number']].filter(([id]) => !check(id)); if (bad.length) { showErrors(bad); return; } go(2); }
+    else if (state.step === 2) { if (state.day === null || !state.slot) { $('#slot-err').style.display = 'flex'; showErrors([[state.day === null ? 'days' : 'slots', state.day === null ? 'Choose a day' : 'Choose a time']]); const first = $(state.day === null ? '#days input' : '#slots input:not(:disabled)'); $$('#errlist a').forEach((a) => a.addEventListener('click', (ev) => { ev.preventDefault(); first && first.focus(); })); return; } go(3); }
+    else { $('#f').hidden = true; $('.progress').hidden = true; $('#lede').hidden = true; $('#h').textContent = 'All set'; $('#done').hidden = false; $('#done-text').textContent = `${$('#name').value.trim().split(' ')[0]}, we have noted ${slotText()} (${$('input[name=mode]:checked').value.toLowerCase()}). ${$('#consent').checked ? 'An SMS reminder is requested.' : 'No SMS reminder requested.'}`; $('#done').focus(); live.textContent = 'Appointment requested.'; }
+  });
+  $('#again').addEventListener('click', () => { $('#f').reset(); state.day = null; state.slot = null; drawSlots(); $$('.field').forEach((x) => { delete x.dataset.invalid; delete x.dataset.valid; }); $('#done').hidden = true; $('#f').hidden = false; $('.progress').hidden = false; go(1); });
+  go(1, false);
+})();
+</script>
+</body>
+</html>

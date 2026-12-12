@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fathom — independent design studio (editorial interaction test)</title>
+<meta name="description" content="Test page for a fictional design studio: custom cursor, marquee, project index with hover previews, stacking cards and page transitions. All work and contact details are placeholders.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="site.css">
+<style>.sc::after { content:""; position:absolute; inset:0; border-radius:inherit; background:#000; opacity:var(--dim,0); pointer-events:none; }</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top" id="top-bar">
+  <a class="logo" href="index.html">fathom<sup>®</sup></a>
+  <nav aria-label="Primary"><a href="#work">Work</a><a href="#studio">Studio</a><a href="#contact">Contact</a></nav>
+</header>
+<main id="main">
+  <section class="hero" aria-labelledby="h1">
+    <h1 id="h1"><span class="line"><span>we make</span></span><span class="line"><span>brands</span></span><span class="line"><span><span class="serif">move.</span></span></span></h1>
+    <div class="row2">
+      <p class="lede">Fathom is an independent design studio for identity, motion and digital product. <span class="tag">Placeholder studio</span></p>
+      <div class="badge" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="c" d="M60 60 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0"/></defs><text><textPath href="#c" textLength="276" lengthAdjust="spacing">scroll to explore · keep going · </textPath></text></svg><i>↓</i></div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-label="Disciplines">
+    <div class="track"><ul><li>brand identity</li><li>motion</li><li>digital product</li><li>art direction</li><li>title design</li><li>systems</li></ul><ul aria-hidden="true"><li>brand identity</li><li>motion</li><li>digital product</li><li>art direction</li><li>title design</li><li>systems</li></ul></div>
+  </div>
+
+  <section class="work on-blue" id="work" aria-labelledby="work-h">
+    <div class="head"><h2 id="work-h">selected work</h2><p><span class="tag">Placeholder projects</span> six of them</p></div>
+    <ul class="rows">
+        <li><a class="row" href="case.html?p=1" data-cursor="view" style="--g:linear-gradient(150deg,#ff6a3d,#7a1d0a)" data-title="northlight"><span class="n">01</span><h3>northlight</h3><span class="cat">identity + motion</span><span class="yr">2025</span><span class="thumb" aria-hidden="true"></span></a></li>
+        <li><a class="row" href="case.html?p=2" data-cursor="view" style="--g:linear-gradient(150deg,#10b981,#052e22)" data-title="fieldnotes"><span class="n">02</span><h3>fieldnotes</h3><span class="cat">product film</span><span class="yr">2025</span><span class="thumb" aria-hidden="true"></span></a></li>
+        <li><a class="row" href="case.html?p=3" data-cursor="view" style="--g:linear-gradient(150deg,#e4ff4a,#4a5a00)" data-title="loom & co"><span class="n">03</span><h3>loom & co</h3><span class="cat">brand system</span><span class="yr">2024</span><span class="thumb" aria-hidden="true"></span></a></li>
+        <li><a class="row" href="case.html?p=4" data-cursor="view" style="--g:linear-gradient(150deg,#7c8cff,#10163f)" data-title="tidemark"><span class="n">04</span><h3>tidemark</h3><span class="cat">title sequence</span><span class="yr">2024</span><span class="thumb" aria-hidden="true"></span></a></li>
+        <li><a class="row" href="case.html?p=5" data-cursor="view" style="--g:linear-gradient(150deg,#ff9ecb,#5c0f33)" data-title="paper plane"><span class="n">05</span><h3>paper plane</h3><span class="cat">interface motion</span><span class="yr">2023</span><span class="thumb" aria-hidden="true"></span></a></li>
+        <li><a class="row" href="case.html?p=6" data-cursor="view" style="--g:linear-gradient(150deg,#ffd27a,#5a3600)" data-title="quiet hours"><span class="n">06</span><h3>quiet hours</h3><span class="cat">identity</span><span class="yr">2023</span><span class="thumb" aria-hidden="true"></span></a></li>
+    </ul>
+  </section>
+  <div class="preview" id="preview" aria-hidden="true"><span class="tag">Placeholder image</span></div>
+
+  <section class="services" id="services" aria-labelledby="svc-h">
+    <h2 id="svc-h">three ways we work.</h2>
+    <div class="stack">
+      <article class="sc" style="--i:0;--bg:#121212;--fg:#ebe7dc"><span class="no">01</span><h3>identity</h3><p>Names, marks, type and the rules that let a brand look like itself everywhere.</p></article>
+      <article class="sc" style="--i:1;--bg:#2b3cff;--fg:#fff"><span class="no">02</span><h3>motion</h3><p>Title sequences, product films and the small movements that make an interface feel considered.</p></article>
+      <article class="sc" style="--i:2;--bg:#e4ff4a;--fg:#121212"><span class="no">03</span><h3>digital</h3><p>Websites and product surfaces, designed and built with the same hands.</p></article>
+    </div>
+  </section>
+
+  <section class="about" id="studio" aria-labelledby="about-h">
+    <div class="frame"><div class="photo" id="photo"><span class="tag">Placeholder studio photo</span><p id="about-h">small team, long attention span.</p></div></div>
+    <p class="sub">We keep the team small on purpose, so the people you meet in the first call are the ones doing the work. <span class="tag">Placeholder copy</span></p>
+  </section>
+</main>
+
+<footer id="contact">
+  <p style="margin-bottom:1.5rem;color:#b9b5a8">Have something to make?</p>
+  <a class="big" href="mailto:hello@studio.example" data-cursor="view" data-label="Write">hello@<wbr>studio.example</a>
+  <a class="btn" href="mailto:hello@studio.example" data-magnetic>Start a project</a>
+  <div class="base"><span>© Fathom — fictional studio for an interaction test. <span class="tag">Placeholder contact</span></span><a href="#top-bar">Back to top ↑</a></div>
+</footer>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

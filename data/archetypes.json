@@ -1,0 +1,1207 @@
+{
+  "_meta": {
+    "purpose": "Decision data for scripts/direction.mjs. An archetype is a starting hypothesis about a project's design identity, never a template. Brand assets and the user's brief override it; caps are hard limits that protect users (healthcare caps experimentation and motion, for example).",
+    "dials": {
+      "expressive": "0 professional ... 10 expressive",
+      "richness": "0 minimal ... 10 visually rich",
+      "playfulness": "0 formal ... 10 playful",
+      "editorial": "0 corporate ... 10 editorial",
+      "immersion": "0 functional ... 10 immersive",
+      "futurism": "0 traditional ... 10 futuristic",
+      "experimental": "0 conservative ... 10 experimental",
+      "density": "0 spacious ... 10 information-dense",
+      "motion": "0 static ... 10 motion-driven"
+    },
+    "motionTiers": [
+      "none",
+      "subtle",
+      "moderate",
+      "cinematic"
+    ],
+    "patternStates": [
+      "forbid",
+      "avoid",
+      "allow",
+      "encourage"
+    ],
+    "patterns": [
+      "gradients",
+      "glass",
+      "glow",
+      "rest-shadows",
+      "mono-labels",
+      "hairline-rules",
+      "eyebrow-labels",
+      "tracked-caps",
+      "icon-feature-cards",
+      "parallax",
+      "smooth-scroll",
+      "pinned-scroll",
+      "webgl-3d",
+      "mascot",
+      "custom-cursor",
+      "marquee",
+      "autoplay-video",
+      "people-illustration",
+      "emoji-icons",
+      "oversized-hero-type",
+      "dark-default",
+      "stock-hero-photo",
+      "fake-metrics"
+    ],
+    "globalPatternDefaults": {
+      "gradients": "avoid",
+      "glass": "avoid",
+      "glow": "avoid",
+      "rest-shadows": "allow",
+      "mono-labels": "avoid",
+      "hairline-rules": "allow",
+      "eyebrow-labels": "avoid",
+      "tracked-caps": "avoid",
+      "icon-feature-cards": "avoid",
+      "parallax": "avoid",
+      "smooth-scroll": "forbid",
+      "pinned-scroll": "avoid",
+      "webgl-3d": "forbid",
+      "mascot": "forbid",
+      "custom-cursor": "avoid",
+      "marquee": "avoid",
+      "autoplay-video": "avoid",
+      "people-illustration": "avoid",
+      "emoji-icons": "forbid",
+      "oversized-hero-type": "avoid",
+      "dark-default": "avoid",
+      "stock-hero-photo": "avoid",
+      "fake-metrics": "forbid"
+    }
+  },
+  "archetypes": {
+    "enterprise-saas": {
+      "label": "Premium enterprise SaaS / business application",
+      "keywords": [
+        "enterprise",
+        "saas",
+        "b2b",
+        "workflow",
+        "admin",
+        "erp",
+        "crm",
+        "back office",
+        "business management",
+        "internal tool",
+        "analytics platform",
+        "operations"
+      ],
+      "surfaces": [
+        "app",
+        "dashboard"
+      ],
+      "dials": {
+        "expressive": 2,
+        "richness": 2,
+        "playfulness": 1,
+        "editorial": 1,
+        "immersion": 0,
+        "futurism": 3,
+        "experimental": 1,
+        "density": 8,
+        "motion": 2
+      },
+      "caps": {
+        "experimental": 3,
+        "immersion": 2,
+        "motion": 4
+      },
+      "motionCeiling": "subtle",
+      "allow3d": false,
+      "allowMascot": false,
+      "color": {
+        "value": "Neutral-led system: 1 brand hue used sparingly for action and focus, a 10-step neutral ramp, semantic status colours (success/warning/danger/info) with tested contrast, full light and dark themes.",
+        "why": "Dense data needs a calm field so status and action colour carry meaning; users spend hours here, so low visual fatigue beats impact."
+      },
+      "type": {
+        "value": "One high-legibility sans (system or a neutral grotesque) with tabular figures; 12-14px dense body, 5-6 step scale; monospace only for IDs, code, logs.",
+        "why": "Scanability and number alignment are the main typographic jobs."
+      },
+      "layout": {
+        "value": "App shell: persistent nav, 4/8px spacing grid, 12-column content grid, table/detail/split-pane patterns, sticky headers, density toggle.",
+        "why": "Efficiency comes from predictable regions and keyboard-reachable structure."
+      },
+      "shape": {
+        "value": "Small radii (4-8px), 1px borders to separate regions, elevation only for floating layers (menus, dialogs).",
+        "why": "Borders and subtle surface steps organise dense content; heavy elevation adds noise."
+      },
+      "imagery": {
+        "value": "Product UI and data visualisation only; custom empty-state art kept minimal and on-palette; no stock photography.",
+        "why": "Imagery should explain state, not decorate."
+      },
+      "iconography": {
+        "value": "One 16/20px stroke icon set, consistent weight, always paired with labels for non-universal actions.",
+        "why": "Recognition and consistency over novelty."
+      },
+      "interaction": {
+        "value": "Keyboard-first: command palette, shortcuts, bulk actions, inline edit, optimistic updates, undo over confirm, saved views.",
+        "why": "Frequency of use rewards speed; undo respects errors without friction."
+      },
+      "motion": {
+        "value": "Functional only: 100-200ms state transitions, presence for menus/dialogs, skeleton-to-content continuity; no animation on keyboard-initiated actions; no scroll effects.",
+        "why": "Repeated actions must feel instant."
+      },
+      "components": {
+        "value": "Tables with sort/filter/column control, forms with inline validation, filters, tabs, drawers, toasts, charts; every state defined (loading, empty, error, partial, disabled).",
+        "why": "State coverage is the quality bar of a business app."
+      },
+      "responsive": {
+        "value": "Desktop-first with deliberate tablet and read/approve mobile flows; tables collapse to cards or horizontal scroll with sticky first column.",
+        "why": "Real usage is desktop-heavy but approvals happen on phones."
+      },
+      "patterns": {
+        "gradients": "forbid",
+        "glass": "forbid",
+        "glow": "forbid",
+        "mono-labels": "allow",
+        "hairline-rules": "encourage",
+        "icon-feature-cards": "avoid",
+        "marquee": "forbid",
+        "oversized-hero-type": "forbid",
+        "autoplay-video": "forbid",
+        "people-illustration": "avoid"
+      },
+      "qaProfile": "app",
+      "contrast": "AA",
+      "performance": "interaction-first (INP under 200ms, virtualised long lists)"
+    },
+    "healthcare": {
+      "label": "Healthcare / medical / patient-centred platform",
+      "keywords": [
+        "health",
+        "healthcare",
+        "medical",
+        "patient",
+        "clinic",
+        "hospital",
+        "telehealth",
+        "doctor",
+        "pharmacy",
+        "wellness",
+        "therapy",
+        "appointment",
+        "care"
+      ],
+      "surfaces": [
+        "landing",
+        "app"
+      ],
+      "dials": {
+        "expressive": 2,
+        "richness": 2,
+        "playfulness": 2,
+        "editorial": 2,
+        "immersion": 0,
+        "futurism": 2,
+        "experimental": 1,
+        "density": 4,
+        "motion": 1
+      },
+      "caps": {
+        "experimental": 2,
+        "immersion": 1,
+        "motion": 2,
+        "playfulness": 4
+      },
+      "motionCeiling": "subtle",
+      "allow3d": false,
+      "allowMascot": false,
+      "color": {
+        "value": "Calm, high-contrast palette: a trustworthy cool or green-teal brand hue on light surfaces, warm neutrals, red reserved for clinical danger only; target WCAG AAA body contrast; never rely on colour alone for status.",
+        "why": "Trust and legibility for anxious, older or visually impaired users; colour meaning must be unambiguous."
+      },
+      "type": {
+        "value": "Humanist sans with generous x-height; 16-18px minimum body, 1.5+ line height, plain-language headings, no all-caps or tracked labels.",
+        "why": "Readability under stress; reading level matters."
+      },
+      "layout": {
+        "value": "Single-purpose screens, large targets (48px), one primary action per view, progressive disclosure for forms, visible progress and save state.",
+        "why": "Reduce cognitive load and error in high-stakes tasks."
+      },
+      "shape": {
+        "value": "Soft but not toy-like radii (8-12px), clear borders on inputs, low elevation.",
+        "why": "Approachable yet serious; inputs must look like inputs."
+      },
+      "imagery": {
+        "value": "Real, diverse, consented photography of care settings or clean illustration; never alarming imagery; alt text always.",
+        "why": "Representation and trust; avoids stock-photo coldness."
+      },
+      "iconography": {
+        "value": "Friendly outline icons with text labels; no icon-only critical actions.",
+        "why": "Comprehension across digital literacy levels."
+      },
+      "interaction": {
+        "value": "Privacy-conscious: no sensitive data in URLs or analytics events, explicit consent with plain wording, session timeout warnings with extension, confirm before irreversible clinical actions, easy exit.",
+        "why": "Health data is regulated and personal; interaction must protect it."
+      },
+      "motion": {
+        "value": "Near-static: opacity/short 150-250ms transitions, progress feedback; all motion off under reduced-motion; no auto-playing media.",
+        "why": "Vestibular sensitivity and calm tone."
+      },
+      "components": {
+        "value": "Accessible forms with inline help, appointment pickers, medication lists, secure messaging, status timelines, empty and error states with next steps.",
+        "why": "Core healthcare tasks are forms and schedules."
+      },
+      "responsive": {
+        "value": "Mobile-first; text resizable to 200% without loss; works at 320px; phone-call and map links as real links.",
+        "why": "Patients are often on phones, sometimes on old devices."
+      },
+      "patterns": {
+        "gradients": "avoid",
+        "glass": "forbid",
+        "glow": "forbid",
+        "tracked-caps": "forbid",
+        "mono-labels": "forbid",
+        "hairline-rules": "allow",
+        "parallax": "forbid",
+        "marquee": "forbid",
+        "autoplay-video": "forbid",
+        "dark-default": "avoid",
+        "fake-metrics": "forbid",
+        "oversized-hero-type": "avoid",
+        "people-illustration": "allow"
+      },
+      "qaProfile": "healthcare",
+      "contrast": "AAA-body",
+      "performance": "low-bandwidth tolerant (LCP under 2.5s on slow 4G)",
+      "mustHave": [
+        "plain-language copy review",
+        "no PHI in URL/query/analytics",
+        "visible session/consent controls",
+        "no invented credentials, ratings or clinical claims"
+      ]
+    },
+    "fintech-dashboard": {
+      "label": "Financial application / dashboard",
+      "keywords": [
+        "finance",
+        "fintech",
+        "banking",
+        "trading",
+        "invoice",
+        "accounting",
+        "payments",
+        "wallet",
+        "portfolio value",
+        "budget",
+        "treasury",
+        "insurance"
+      ],
+      "surfaces": [
+        "app",
+        "dashboard",
+        "landing"
+      ],
+      "dials": {
+        "expressive": 3,
+        "richness": 3,
+        "playfulness": 1,
+        "editorial": 2,
+        "immersion": 1,
+        "futurism": 4,
+        "experimental": 2,
+        "density": 7,
+        "motion": 3
+      },
+      "caps": {
+        "experimental": 3,
+        "motion": 4
+      },
+      "motionCeiling": "subtle",
+      "allow3d": false,
+      "allowMascot": false,
+      "color": {
+        "value": "Restrained dark-or-light neutral base, one confident brand hue; gain/loss colours must also differ by sign, icon or shape (colour-blind safe) and never be the only cue.",
+        "why": "Money states are high-stakes; accessibility of gain/loss is non-negotiable."
+      },
+      "type": {
+        "value": "Neutral grotesque with tabular, lining numerals; right-aligned figures; currency and precision rules documented.",
+        "why": "Number comprehension is the product."
+      },
+      "layout": {
+        "value": "Summary row, primary chart, detail table; clear hierarchy of totals; consistent date and currency formats; export and audit trails reachable.",
+        "why": "Users scan to totals then drill."
+      },
+      "shape": {
+        "value": "Tight radii, crisp 1px dividers, restrained elevation.",
+        "why": "Precision signal."
+      },
+      "imagery": {
+        "value": "Charts and product UI; no stock photos of people shaking hands.",
+        "why": "Credibility."
+      },
+      "iconography": {
+        "value": "Consistent stroke set; recognisable bank/transfer/receipt glyphs.",
+        "why": "Domain recognition."
+      },
+      "interaction": {
+        "value": "Confirmation with exact amounts and recipients for money movement, idempotent submit states, clear pending/settled/failed statuses, step-up auth cues.",
+        "why": "Irreversible actions need explicit review."
+      },
+      "motion": {
+        "value": "Count/transition effects only where they explain change (value updates); 150-250ms; no celebratory confetti on balances.",
+        "why": "Motion must not distort trust."
+      },
+      "components": {
+        "value": "Data tables, sparkline cards, date-range pickers, transaction lists, statements, charts with accessible data tables.",
+        "why": "Core finance patterns."
+      },
+      "responsive": {
+        "value": "Mobile summary-first views; tables become stacked rows with key figure emphasised.",
+        "why": "Mobile checks balances, desktop manages."
+      },
+      "patterns": {
+        "gradients": "avoid",
+        "glass": "avoid",
+        "glow": "avoid",
+        "mono-labels": "allow",
+        "hairline-rules": "encourage",
+        "marquee": "forbid",
+        "oversized-hero-type": "avoid",
+        "fake-metrics": "forbid"
+      },
+      "qaProfile": "app",
+      "contrast": "AA",
+      "performance": "interaction-first (INP under 200ms)"
+    },
+    "creative-portfolio": {
+      "label": "Creative portfolio / immersive storytelling site",
+      "keywords": [
+        "portfolio",
+        "designer",
+        "photographer",
+        "studio",
+        "agency",
+        "artist",
+        "creative",
+        "showreel",
+        "case study",
+        "personal site",
+        "storytelling",
+        "award"
+      ],
+      "surfaces": [
+        "portfolio",
+        "landing"
+      ],
+      "dials": {
+        "expressive": 9,
+        "richness": 7,
+        "playfulness": 5,
+        "editorial": 9,
+        "immersion": 8,
+        "futurism": 6,
+        "experimental": 8,
+        "density": 2,
+        "motion": 9
+      },
+      "caps": {},
+      "motionCeiling": "cinematic",
+      "allow3d": true,
+      "allowMascot": true,
+      "color": {
+        "value": "A committed, opinionated palette (often 2-3 colours plus ink and paper) derived from the work itself; allow dark or bold fields; contrast of text still AA minimum.",
+        "why": "The site is itself a portfolio piece; point of view beats safety."
+      },
+      "type": {
+        "value": "One distinctive display face plus one workhorse text face (or one variable family used expressively); scale driven by the work's character; fluid type with clamp().",
+        "why": "Typography carries personality at low cost."
+      },
+      "layout": {
+        "value": "Composition per section (not a uniform grid): asymmetry, scale contrast, full-bleed media, deliberate negative space, editorial sequence with a clear narrative arc.",
+        "why": "Rhythm and surprise create memorability; hierarchy keeps it legible."
+      },
+      "shape": {
+        "value": "Chosen consistently: razor-sharp or fully organic; avoid default rounded cards.",
+        "why": "Geometry is part of voice."
+      },
+      "imagery": {
+        "value": "The work is the imagery: high-quality, correctly cropped, art-directed media with considered loading; video and WebGL only where it reveals the work.",
+        "why": "Visitors came to see the work."
+      },
+      "iconography": {
+        "value": "Minimal; custom marks or none.",
+        "why": "Icons dilute an editorial voice."
+      },
+      "interaction": {
+        "value": "Hover reveals, magnetic or cursor effects on a few key elements, clear navigation and an always-reachable contact path, native-scroll fallback and skip link.",
+        "why": "Delight on a few moments; findability always."
+      },
+      "motion": {
+        "value": "Cinematic ceiling: hero entrance, 2-4 scrubbed or pinned scenes, text reveals, page transitions; one easing family and a duration scale; everything has a reduced-motion equivalent and a no-JS state.",
+        "why": "Scroll storytelling is the medium; restraint inside it is craft."
+      },
+      "components": {
+        "value": "Project index with hover previews, case-study templates, about/contact, footer; not a SaaS component kit.",
+        "why": "Matches the content model."
+      },
+      "responsive": {
+        "value": "Mobile gets re-authored scenes (shorter pins, no hover reliance), touch equivalents for cursor effects, reduced WebGL quality tiers.",
+        "why": "Immersion must survive thumbs and weaker GPUs."
+      },
+      "patterns": {
+        "parallax": "allow",
+        "smooth-scroll": "allow",
+        "pinned-scroll": "encourage",
+        "webgl-3d": "allow",
+        "mascot": "allow",
+        "custom-cursor": "allow",
+        "marquee": "allow",
+        "oversized-hero-type": "encourage",
+        "dark-default": "allow",
+        "gradients": "avoid",
+        "glass": "avoid",
+        "glow": "avoid",
+        "icon-feature-cards": "forbid",
+        "stock-hero-photo": "forbid"
+      },
+      "qaProfile": "marketing",
+      "contrast": "AA",
+      "performance": "budgeted (LCP under 2.5s on cable; WebGL has a static poster fallback; main-thread long tasks under 50ms during scroll)"
+    },
+    "ai-saas-landing": {
+      "label": "AI-powered SaaS marketing / product landing page",
+      "keywords": [
+        "ai",
+        "llm",
+        "copilot",
+        "agent",
+        "assistant",
+        "machine learning",
+        "startup",
+        "product launch",
+        "landing page",
+        "waitlist",
+        "automation platform",
+        "gpt",
+        "marketing page",
+        "saas marketing",
+        "saas landing",
+        "pricing",
+        "bento",
+        "product tour"
+      ],
+      "surfaces": [
+        "landing"
+      ],
+      "dials": {
+        "expressive": 6,
+        "richness": 5,
+        "playfulness": 3,
+        "editorial": 5,
+        "immersion": 4,
+        "futurism": 7,
+        "experimental": 5,
+        "density": 3,
+        "motion": 6
+      },
+      "caps": {
+        "experimental": 7
+      },
+      "motionCeiling": "moderate",
+      "allow3d": false,
+      "allowMascot": false,
+      "color": {
+        "value": "A single owned brand colour on a calm base; avoid the default violet-to-blue AI gradient; use real product UI as the colourful element.",
+        "why": "Differentiation: the category colour is the most overused cliché."
+      },
+      "type": {
+        "value": "Contemporary grotesque or serif display with a clean text face, large but disciplined headline (two lines), real product copy.",
+        "why": "Clarity of the pitch wins conversion; type gives character."
+      },
+      "layout": {
+        "value": "Narrative sections: promise, proof (real product UI), how it works, specifics (use cases, integrations, security), pricing or CTA; one idea per screen; equal margins; capped container.",
+        "why": "Product storytelling and conversion path."
+      },
+      "shape": {
+        "value": "Consistent radius system; real UI fragments rather than abstract cards.",
+        "why": "Show the product."
+      },
+      "imagery": {
+        "value": "Real product screenshots or faithful UI fragments; no abstract orbs, no stock humans; captions of what is on screen.",
+        "why": "Believability."
+      },
+      "iconography": {
+        "value": "Few, purposeful; brand logos only if real.",
+        "why": "Avoid icon-card sameness."
+      },
+      "interaction": {
+        "value": "Interactive product demo or prompt playground where honest; primary CTA repeated at natural decision points; pricing and docs reachable.",
+        "why": "Let visitors try, then convert."
+      },
+      "motion": {
+        "value": "Hero entrance, product-UI reveal, 1-2 scroll-linked moments that explain the flow; CSS/Motion unless pinned scrub is justified; never loops that distract from the CTA.",
+        "why": "Motion explains the product."
+      },
+      "components": {
+        "value": "Hero, demo, feature specifics, social proof (real only), pricing, FAQ, footer; forms that really submit.",
+        "why": "Standard conversion structure, re-composed."
+      },
+      "responsive": {
+        "value": "Mobile-first story order; demo adapts to a simplified view; CTA sticky only if it does not cover content.",
+        "why": "Most first visits are mobile."
+      },
+      "patterns": {
+        "gradients": "avoid",
+        "glass": "avoid",
+        "glow": "avoid",
+        "parallax": "avoid",
+        "pinned-scroll": "allow",
+        "mono-labels": "avoid",
+        "eyebrow-labels": "avoid",
+        "icon-feature-cards": "avoid",
+        "fake-metrics": "forbid",
+        "people-illustration": "avoid"
+      },
+      "qaProfile": "marketing",
+      "contrast": "AA",
+      "performance": "budgeted (LCP under 2.5s; hero media preloaded; no layout shift from late fonts)"
+    },
+    "marketing-simple": {
+      "label": "Deliberately simple landing page",
+      "keywords": [
+        "simple",
+        "one page",
+        "one-pager",
+        "coming soon",
+        "small business",
+        "restaurant",
+        "event",
+        "local",
+        "minimal",
+        "brochure",
+        "bakery",
+        "cafe",
+        "coffee"
+      ],
+      "surfaces": [
+        "landing"
+      ],
+      "dials": {
+        "expressive": 4,
+        "richness": 2,
+        "playfulness": 3,
+        "editorial": 6,
+        "immersion": 1,
+        "futurism": 2,
+        "experimental": 2,
+        "density": 2,
+        "motion": 2
+      },
+      "caps": {
+        "immersion": 2,
+        "motion": 3
+      },
+      "motionCeiling": "subtle",
+      "allow3d": false,
+      "allowMascot": false,
+      "color": {
+        "value": "Two or three colours at most from the brand or subject (ink, paper, one accent) with a carefully chosen neutral; AA contrast.",
+        "why": "Restraint makes a small page feel considered."
+      },
+      "type": {
+        "value": "One typeface family, two or three sizes in a clear scale, strong measure (55-70 characters), fluid sizing with clamp().",
+        "why": "Typography and spacing are the entire design on a simple page."
+      },
+      "layout": {
+        "value": "Single column or 2-column sections with generous, consistent vertical rhythm; one primary action; hierarchy through scale and space.",
+        "why": "Nothing competes with the message."
+      },
+      "shape": {
+        "value": "One radius value or none; no decorative containers.",
+        "why": "Fewer rules, tighter result."
+      },
+      "imagery": {
+        "value": "One or two real photographs or none; no decorative shapes.",
+        "why": "Authenticity over ornament."
+      },
+      "iconography": {
+        "value": "None, or a single set used in at most one place.",
+        "why": "Restraint."
+      },
+      "interaction": {
+        "value": "Obvious primary link/button, visible focus, real contact/booking/directions actions.",
+        "why": "The page's job is one action."
+      },
+      "motion": {
+        "value": "At most a 200-400ms ease-out entrance on the headline and CSS hover states; no scroll effects, no libraries.",
+        "why": "Zero-dependency polish is faster and safer."
+      },
+      "components": {
+        "value": "Header, hero, 2-4 content blocks, one action block, footer.",
+        "why": "Enough structure, no more."
+      },
+      "responsive": {
+        "value": "Fluid type and spacing tokens; checked at 320, 375, 768, 1280, 1920; no horizontal overflow.",
+        "why": "Responsiveness is the quality bar here."
+      },
+      "patterns": {
+        "gradients": "forbid",
+        "glass": "forbid",
+        "glow": "forbid",
+        "parallax": "forbid",
+        "smooth-scroll": "forbid",
+        "pinned-scroll": "forbid",
+        "icon-feature-cards": "forbid",
+        "eyebrow-labels": "forbid",
+        "tracked-caps": "forbid",
+        "marquee": "forbid",
+        "custom-cursor": "forbid",
+        "oversized-hero-type": "avoid",
+        "rest-shadows": "avoid",
+        "fake-metrics": "forbid"
+      },
+      "qaProfile": "marketing",
+      "contrast": "AA",
+      "performance": "static-first (no JS needed; under 100KB critical payload)",
+      "toolBudget": "lean"
+    },
+    "ecommerce": {
+      "label": "E-commerce storefront",
+      "keywords": [
+        "shop",
+        "store",
+        "ecommerce",
+        "e-commerce",
+        "cart",
+        "checkout",
+        "product catalog",
+        "fashion",
+        "retail",
+        "marketplace",
+        "shopify"
+      ],
+      "surfaces": [
+        "landing",
+        "app"
+      ],
+      "dials": {
+        "expressive": 5,
+        "richness": 5,
+        "playfulness": 4,
+        "editorial": 6,
+        "immersion": 3,
+        "futurism": 3,
+        "experimental": 3,
+        "density": 5,
+        "motion": 4
+      },
+      "caps": {
+        "motion": 6
+      },
+      "motionCeiling": "moderate",
+      "allow3d": false,
+      "allowMascot": false,
+      "color": {
+        "value": "Neutral canvas so product photography carries colour; one brand accent for price/CTA; sale and stock states distinct and accessible.",
+        "why": "Products must look true to colour."
+      },
+      "type": {
+        "value": "Brand display face for headings, highly legible text face for price and specs, tabular price figures.",
+        "why": "Price and detail clarity sell."
+      },
+      "layout": {
+        "value": "Browse grid with consistent image ratio, filter/sort, PDP with sticky buy box, trust and shipping info near CTA, minimal checkout steps.",
+        "why": "Shopping flow friction is the metric."
+      },
+      "shape": {
+        "value": "Image-first cards with minimal chrome; radii follow brand.",
+        "why": "Photos are the UI."
+      },
+      "imagery": {
+        "value": "Consistent high-quality product shots, zoom, alternate views, responsive srcset and correct aspect ratios.",
+        "why": "Confidence to buy."
+      },
+      "iconography": {
+        "value": "Functional only (cart, wishlist, search, delivery).",
+        "why": "Avoid clutter near conversion."
+      },
+      "interaction": {
+        "value": "Fast search, quick-add, size/variant clarity, inline cart feedback, guest checkout, error recovery on payment.",
+        "why": "Reduce abandonment."
+      },
+      "motion": {
+        "value": "Image transitions, add-to-cart confirmation, cart drawer; 150-300ms; no scroll hijack on product pages.",
+        "why": "Feedback without delay."
+      },
+      "components": {
+        "value": "Product card, filters, gallery, variant selector, cart drawer, checkout form, order summary, reviews (real only).",
+        "why": "Commerce core."
+      },
+      "responsive": {
+        "value": "Mobile-first: thumb-reachable add to cart, sticky buy bar, swipe gallery, address autofill-ready.",
+        "why": "Majority mobile traffic."
+      },
+      "patterns": {
+        "gradients": "avoid",
+        "glass": "avoid",
+        "parallax": "avoid",
+        "smooth-scroll": "forbid",
+        "marquee": "avoid",
+        "stock-hero-photo": "avoid",
+        "fake-metrics": "forbid"
+      },
+      "qaProfile": "marketing",
+      "contrast": "AA",
+      "performance": "budgeted (LCP image preloaded, CLS near 0, lazy below-fold media)"
+    },
+    "developer-tool": {
+      "label": "Developer tool / documentation / API product",
+      "keywords": [
+        "developer",
+        "api",
+        "sdk",
+        "cli",
+        "devtool",
+        "documentation",
+        "docs",
+        "open source",
+        "infrastructure",
+        "terminal",
+        "git",
+        "ci"
+      ],
+      "surfaces": [
+        "landing",
+        "docs",
+        "app"
+      ],
+      "dials": {
+        "expressive": 4,
+        "richness": 3,
+        "playfulness": 2,
+        "editorial": 4,
+        "immersion": 2,
+        "futurism": 6,
+        "experimental": 4,
+        "density": 6,
+        "motion": 3
+      },
+      "caps": {
+        "motion": 5
+      },
+      "motionCeiling": "moderate",
+      "allow3d": false,
+      "allowMascot": false,
+      "color": {
+        "value": "Dark and light themes both first-class; neutral base, one signal colour; syntax-highlight palette tested for contrast.",
+        "why": "Developers live in themes and judge polish by them."
+      },
+      "type": {
+        "value": "Sans for UI, monospace for code, tabular figures; code blocks 13-14px with copy buttons.",
+        "why": "Monospace is meaningful here (real code)."
+      },
+      "layout": {
+        "value": "Docs shell with sidebar, in-page TOC, search (cmd-k), copyable snippets, versioned URLs; landing shows real code and real output.",
+        "why": "Findability and trust through real content."
+      },
+      "shape": {
+        "value": "Small radii, hairline borders, flat surfaces.",
+        "why": "Tool-like clarity."
+      },
+      "imagery": {
+        "value": "Real terminal/editor output, architecture diagrams; no stock art.",
+        "why": "Credibility."
+      },
+      "iconography": {
+        "value": "Minimal stroke set; brand logos of real integrations only.",
+        "why": "Accuracy."
+      },
+      "interaction": {
+        "value": "Keyboard navigation, copy-to-clipboard feedback, language/package-manager tabs remembered, deep-linkable headings.",
+        "why": "Workflow fit."
+      },
+      "motion": {
+        "value": "Fast, mechanical transitions; typed/terminal effects only if they reflect real behaviour; honour reduced motion.",
+        "why": "Speed signals quality."
+      },
+      "components": {
+        "value": "Code block, tabs, callouts, API reference tables, changelog, status.",
+        "why": "Docs primitives."
+      },
+      "responsive": {
+        "value": "Docs readable on phones (collapsible nav, horizontally scrollable code with visible focus).",
+        "why": "Reading on the go."
+      },
+      "patterns": {
+        "mono-labels": "allow",
+        "hairline-rules": "encourage",
+        "gradients": "avoid",
+        "glow": "avoid",
+        "glass": "avoid",
+        "dark-default": "allow",
+        "icon-feature-cards": "avoid",
+        "fake-metrics": "forbid"
+      },
+      "qaProfile": "app",
+      "contrast": "AA",
+      "performance": "fast static docs (LCP under 2s, search index lazy-loaded)"
+    },
+    "editorial-storytelling": {
+      "label": "Editorial / interactive storytelling / publication",
+      "keywords": [
+        "magazine",
+        "editorial",
+        "article",
+        "longform",
+        "story",
+        "journalism",
+        "blog",
+        "publication",
+        "newsletter",
+        "essay",
+        "documentary"
+      ],
+      "surfaces": [
+        "landing",
+        "article"
+      ],
+      "dials": {
+        "expressive": 7,
+        "richness": 5,
+        "playfulness": 3,
+        "editorial": 10,
+        "immersion": 6,
+        "futurism": 3,
+        "experimental": 6,
+        "density": 4,
+        "motion": 6
+      },
+      "caps": {
+        "motion": 8
+      },
+      "motionCeiling": "cinematic",
+      "allow3d": true,
+      "allowMascot": false,
+      "color": {
+        "value": "Paper-and-ink base with one editorial accent; dark mode optional; images supply colour.",
+        "why": "Reading comfort first."
+      },
+      "type": {
+        "value": "Text serif or humanist for long reading (18-21px, 60-75 characters), expressive display face for headlines, real hierarchy of dek/byline/caption/pull quote.",
+        "why": "Typography is the product."
+      },
+      "layout": {
+        "value": "Reading column with full-bleed breakouts, annotated media, chapter markers; sticky progress.",
+        "why": "Pace and orientation."
+      },
+      "shape": {
+        "value": "Mostly square-cornered, image-led.",
+        "why": "Print heritage."
+      },
+      "imagery": {
+        "value": "Commissioned or archival media with credits; captions always.",
+        "why": "Credibility and rights."
+      },
+      "iconography": {
+        "value": "Minimal.",
+        "why": "Text-led."
+      },
+      "interaction": {
+        "value": "Reading-position persistence, footnote popovers, share quotes, native scroll preserved.",
+        "why": "Respect the reader."
+      },
+      "motion": {
+        "value": "Scroll-driven reveals tied to narrative beats (scrub or pin when it clarifies), no motion during reading passages.",
+        "why": "Motion punctuates, never interrupts."
+      },
+      "components": {
+        "value": "Article template, pull quote, figure, timeline, data-viz with data table.",
+        "why": "Story primitives."
+      },
+      "responsive": {
+        "value": "Reflow to single column; interactive figures degrade to static with captions.",
+        "why": "Most reading is on phones."
+      },
+      "patterns": {
+        "parallax": "allow",
+        "pinned-scroll": "allow",
+        "smooth-scroll": "avoid",
+        "oversized-hero-type": "allow",
+        "gradients": "avoid",
+        "glass": "forbid",
+        "fake-metrics": "forbid"
+      },
+      "qaProfile": "marketing",
+      "contrast": "AA",
+      "performance": "budgeted (text first, media lazy, no layout shift)"
+    },
+    "immersive-3d": {
+      "label": "Immersive 3D / WebGL product or experience",
+      "keywords": [
+        "3d",
+        "webgl",
+        "three.js",
+        "immersive",
+        "configurator",
+        "spatial",
+        "virtual",
+        "metaverse",
+        "game",
+        "3d product",
+        "xr"
+      ],
+      "surfaces": [
+        "landing",
+        "portfolio"
+      ],
+      "dials": {
+        "expressive": 9,
+        "richness": 9,
+        "playfulness": 5,
+        "editorial": 6,
+        "immersion": 10,
+        "futurism": 9,
+        "experimental": 9,
+        "density": 1,
+        "motion": 10
+      },
+      "caps": {},
+      "motionCeiling": "cinematic",
+      "allow3d": true,
+      "allowMascot": true,
+      "color": {
+        "value": "Palette driven by the scene's lighting and materials; UI overlay colours chosen for contrast over moving backgrounds (scrims).",
+        "why": "Overlay legibility over dynamic content."
+      },
+      "type": {
+        "value": "Display face with presence; UI text kept small, high-contrast, DOM-based (not in canvas) for accessibility.",
+        "why": "Text in DOM is selectable and screen-reader accessible."
+      },
+      "layout": {
+        "value": "Full-viewport scenes with DOM overlays, clear scroll or interaction mapping, loading/progress shell.",
+        "why": "Scene is the layout."
+      },
+      "shape": {
+        "value": "Defined by the 3D language.",
+        "why": "Coherence."
+      },
+      "imagery": {
+        "value": "Optimised glTF (Draco/meshopt, KTX2), static poster fallback.",
+        "why": "Performance and fallback."
+      },
+      "iconography": {
+        "value": "Minimal HUD set.",
+        "why": "Reduce overlay noise."
+      },
+      "interaction": {
+        "value": "Pointer/touch controls with visible affordances, keyboard alternative for essential actions, pause control.",
+        "why": "Not everyone can use a mouse."
+      },
+      "motion": {
+        "value": "Frame-budgeted render loop, adaptive quality, pause when off-screen/tab hidden, reduced-motion shows a static or slow scene.",
+        "why": "Battery, thermals and comfort."
+      },
+      "components": {
+        "value": "Canvas wrapper, loader, HUD, fallback poster, controls.",
+        "why": "Isolate WebGL from page semantics."
+      },
+      "responsive": {
+        "value": "Quality tiers by device (DPR cap, fewer lights/post-processing on mobile), touch-first controls.",
+        "why": "GPU variance is huge."
+      },
+      "patterns": {
+        "webgl-3d": "encourage",
+        "smooth-scroll": "allow",
+        "pinned-scroll": "encourage",
+        "glow": "allow",
+        "gradients": "allow",
+        "dark-default": "allow",
+        "marquee": "avoid",
+        "glass": "avoid",
+        "fake-metrics": "forbid"
+      },
+      "qaProfile": "marketing",
+      "contrast": "AA",
+      "performance": "strict (60fps target on mid-tier phone, 100 or fewer draw calls, compressed assets, poster fallback)"
+    },
+    "consumer-playful": {
+      "label": "Consumer / mobile-first / playful product",
+      "keywords": [
+        "consumer",
+        "app",
+        "mobile",
+        "kids",
+        "game",
+        "social",
+        "community",
+        "habit",
+        "fitness",
+        "music",
+        "fun",
+        "family",
+        "education",
+        "learning"
+      ],
+      "surfaces": [
+        "app",
+        "landing"
+      ],
+      "dials": {
+        "expressive": 7,
+        "richness": 6,
+        "playfulness": 8,
+        "editorial": 4,
+        "immersion": 4,
+        "futurism": 5,
+        "experimental": 5,
+        "density": 3,
+        "motion": 7
+      },
+      "caps": {
+        "motion": 8
+      },
+      "motionCeiling": "moderate",
+      "allow3d": false,
+      "allowMascot": true,
+      "color": {
+        "value": "Vivid but ordered palette: a primary, a secondary, tinted surfaces; celebratory accent used for rewards only; tested contrast on every pairing.",
+        "why": "Joy needs structure to stay legible."
+      },
+      "type": {
+        "value": "Rounded or friendly grotesque, big touch-friendly labels, short sentences.",
+        "why": "Warm and quick to read."
+      },
+      "layout": {
+        "value": "Thumb-zone navigation, card-based flows, bottom sheets, large tap targets (48px).",
+        "why": "One-handed use."
+      },
+      "shape": {
+        "value": "Generous radii and soft shapes consistent across components.",
+        "why": "Approachable."
+      },
+      "imagery": {
+        "value": "Custom illustration, characters or 3D icons (licensed), consistent style.",
+        "why": "Personality."
+      },
+      "iconography": {
+        "value": "Rounded filled/duotone set.",
+        "why": "Matches tone."
+      },
+      "interaction": {
+        "value": "Haptic-style feedback, spring motion, gestures with 1:1 tracking, clear progress and reward moments.",
+        "why": "Native feel."
+      },
+      "motion": {
+        "value": "Spring physics for touch interactions, celebratory moments rare and skippable, motion respects reduced-motion.",
+        "why": "Delight without fatigue."
+      },
+      "components": {
+        "value": "Bottom nav, sheets, chips, progress rings, onboarding carousel (skippable), empty states with character.",
+        "why": "Mobile primitives."
+      },
+      "responsive": {
+        "value": "Mobile design first, tablet and desktop adapt; safe-area insets; no 100vh bugs.",
+        "why": "Primary platform is phone."
+      },
+      "patterns": {
+        "mascot": "allow",
+        "people-illustration": "allow",
+        "icon-feature-cards": "avoid",
+        "gradients": "allow",
+        "marquee": "avoid",
+        "glass": "avoid",
+        "fake-metrics": "forbid"
+      },
+      "qaProfile": "marketing",
+      "contrast": "AA",
+      "performance": "mobile-first (INP under 200ms, small bundles)"
+    },
+    "internal-admin": {
+      "label": "Internal admin / back-office tool",
+      "keywords": [
+        "internal",
+        "back-office",
+        "admin panel",
+        "cms",
+        "ops console",
+        "support tool",
+        "inventory",
+        "backoffice",
+        "management system"
+      ],
+      "surfaces": [
+        "app",
+        "dashboard"
+      ],
+      "dials": {
+        "expressive": 1,
+        "richness": 1,
+        "playfulness": 0,
+        "editorial": 0,
+        "immersion": 0,
+        "futurism": 2,
+        "experimental": 0,
+        "density": 9,
+        "motion": 1
+      },
+      "caps": {
+        "experimental": 2,
+        "motion": 3
+      },
+      "motionCeiling": "subtle",
+      "allow3d": false,
+      "allowMascot": false,
+      "color": {
+        "value": "Existing brand or neutral system plus semantic colours only.",
+        "why": "Tools should recede."
+      },
+      "type": {
+        "value": "System font stack, compact scale, tabular figures.",
+        "why": "Zero load cost, maximum density."
+      },
+      "layout": {
+        "value": "Table-first, detail drawers, bulk actions, saved filters, audit-friendly timestamps.",
+        "why": "Operators process volume."
+      },
+      "shape": {
+        "value": "Square-ish, bordered, flat.",
+        "why": "Efficiency."
+      },
+      "imagery": {
+        "value": "None except avatars and status.",
+        "why": "Not needed."
+      },
+      "iconography": {
+        "value": "Small consistent set with labels.",
+        "why": "Clarity."
+      },
+      "interaction": {
+        "value": "Keyboard shortcuts, multi-select, inline edit, undo, role-aware visibility.",
+        "why": "Throughput and safety."
+      },
+      "motion": {
+        "value": "Essentially none beyond 100ms state feedback.",
+        "why": "Speed."
+      },
+      "components": {
+        "value": "Data grid, forms, filters, audit log, permissions UI.",
+        "why": "Operator needs."
+      },
+      "responsive": {
+        "value": "Desktop-first; tablet-usable; mobile only for key approvals.",
+        "why": "Where it is used."
+      },
+      "patterns": {
+        "gradients": "forbid",
+        "glass": "forbid",
+        "glow": "forbid",
+        "mono-labels": "allow",
+        "hairline-rules": "encourage",
+        "oversized-hero-type": "forbid",
+        "marquee": "forbid",
+        "people-illustration": "forbid",
+        "fake-metrics": "forbid"
+      },
+      "qaProfile": "app",
+      "contrast": "AA",
+      "performance": "interaction-first (virtualised grids)"
+    }
+  }
+}

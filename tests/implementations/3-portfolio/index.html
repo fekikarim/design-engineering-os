@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ines Duarte — Motion design (test implementation)</title>
+<meta name="description" content="Portfolio of a motion designer. Test implementation: projects, figures and contact details are placeholders.">
+<meta property="og:title" content="Ines Duarte — Motion design">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="vendor/lenis.css">
+<style>
+  /* Experience mode: the work leads, the interface recedes. Ink + paper + one signal colour; type does the heavy lifting. */
+  :root { --ink:#0d0d0f; --ink-2:#17171b; --paper:#f2efe9; --muted:#5a5852; --muted-d:#b6b2a8; --signal:#ff4f1f; --signal-d:#b22d00; --ease:cubic-bezier(.23,1,.32,1); --pad:clamp(1.25rem,4vw,4rem); --head:3.75rem; }
+  *,*::before,*::after { box-sizing:border-box; }
+  html { scroll-padding-top:var(--head); }
+  body { margin:0; background:var(--paper); color:var(--ink); font:1rem/1.55 "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing:antialiased; }
+  h1,h2,h3,p,ul { margin:0; } ul { padding:0; list-style:none; } a { color:inherit; }
+  :focus-visible { outline:3px solid var(--signal); outline-offset:3px; border-radius:2px; }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  .skip { position:absolute; left:-999px; } .skip:focus { left:1rem; top:1rem; background:var(--paper); color:var(--ink); padding:.5rem .75rem; z-index:99; }
+  .tag { display:inline-block; font:600 .75rem/1 ui-monospace,Menlo,monospace; letter-spacing:.05em; text-transform:uppercase; padding:.3rem .45rem; border:1px dashed currentColor; border-radius:3px; }
+  /* header: solid, with scroll progress and a live Lisbon clock */
+  header.top { position:fixed; inset:0 0 auto 0; height:var(--head); display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:0 var(--pad); background:var(--ink); color:var(--paper); z-index:30; font-size:.875rem; letter-spacing:.03em; }
+  header.top a { color:inherit; text-decoration:none; display:inline-flex; align-items:center; min-height:2.75rem; padding:0 .25rem; } header.top nav { display:flex; gap:1.25rem; align-items:center; }
+  header.top a:hover { color:var(--signal); } .clock { color:var(--muted-d); font-variant-numeric:tabular-nums; }
+  #progress { position:absolute; left:0; bottom:0; height:2px; width:100%; background:var(--signal); transform-origin:0 50%; transform:scaleX(0); }
+  /* hero */
+  .hero { min-height:100svh; display:grid; align-content:end; gap:2rem; padding:calc(var(--head) + 3rem) var(--pad) 3rem; background:var(--ink); color:var(--paper); position:relative; overflow:hidden; }
+  .hero h1 { font-size:clamp(3rem,1rem + 11.2vw,11.5rem); line-height:.88; letter-spacing:-.045em; font-weight:700; text-transform:uppercase; }
+  .hero h1 .line { display:block; overflow:hidden; padding-bottom:.04em; } .hero h1 .word { display:inline-block; }
+  .hero .row { display:flex; flex-wrap:wrap; gap:1.5rem 4rem; align-items:end; justify-content:space-between; }
+  .hero p { max-width:34rem; color:#cfcac0; font-size:1.125rem; }
+  .roles { display:flex; flex-wrap:wrap; gap:.5rem; } .roles li { border:1px solid #5a5852; border-radius:999px; padding:.4rem .9rem; font-size:.875rem; color:var(--muted-d); transition:border-color .2s var(--ease), color .2s var(--ease); } .roles li:hover { border-color:var(--signal); color:var(--paper); }
+  .scrollcue { position:absolute; right:var(--pad); top:calc(var(--head) + 2rem); font:600 .75rem ui-monospace,monospace; letter-spacing:.1em; text-transform:uppercase; color:var(--muted-d); writing-mode:vertical-rl; }
+  /* film strip: sticky wrapper scrubbed by scroll (no pin) */
+  .reel { height:260svh; background:var(--paper); position:relative; }
+  .reel .stage { position:sticky; top:0; height:100svh; display:grid; align-content:center; gap:2rem; padding:var(--head) var(--pad) 2rem; overflow:hidden; }
+  .reel h2 { font-size:clamp(2rem,1rem + 5vw,5.5rem); letter-spacing:-.04em; line-height:.95; max-width:14ch; }
+  .reel .count { display:flex; align-items:baseline; gap:1.5rem; flex-wrap:wrap; }
+  .reel .num { font:700 clamp(4.5rem,2rem + 14vw,15rem)/1 "Helvetica Neue",Arial,sans-serif; color:var(--signal-d); font-variant-numeric:tabular-nums; letter-spacing:-.05em; }
+  .reel .cap { max-width:22rem; color:var(--muted); }
+  .strip { display:grid; grid-template-columns:repeat(24,minmax(0,1fr)); gap:4px; height:clamp(3rem,10vw,6rem); } .strip i { background:var(--ink); border-radius:2px; opacity:.14; transform-origin:50% 100%; }
+  /* work */
+  .work { padding:6rem var(--pad) 3rem; background:var(--paper); }
+  .work-head { display:flex; flex-wrap:wrap; gap:1.5rem 3rem; justify-content:space-between; align-items:end; border-bottom:1px solid var(--ink); padding-bottom:1.25rem; margin-bottom:2.5rem; }
+  .work-head h2 { font-size:clamp(2rem,1rem + 4vw,4.5rem); letter-spacing:-.04em; line-height:1; }
+  .filters { display:flex; flex-wrap:wrap; gap:.5rem; } .filters button { font:inherit; min-height:2.75rem; padding:0 1.1rem; border:1px solid var(--ink); background:transparent; color:var(--ink); border-radius:999px; cursor:pointer; transition:background-color .2s var(--ease), color .2s var(--ease); } .filters button:hover { background:rgb(13 13 15 / .08); } .filters button[aria-pressed="true"] { background:var(--ink); color:var(--paper); }
+  .grid { display:grid; grid-template-columns:repeat(12,1fr); gap:clamp(1rem,2vw,2rem); }
+  .card { grid-column:span 6; position:relative; } .card:nth-child(3n+1) { grid-column:span 7; } .card:nth-child(3n+2) { grid-column:span 5; } .card[hidden] { display:none; }
+  .card button.open { all:unset; display:block; width:100%; cursor:pointer; } .card button.open:focus-visible { outline:3px solid var(--signal); outline-offset:6px; }
+  .thumb { position:relative; aspect-ratio:16/10; border-radius:4px; overflow:hidden; background:linear-gradient(135deg,var(--c1),var(--c2)); isolation:isolate; }
+  .thumb .art { position:absolute; inset:-10%; background:radial-gradient(60% 60% at var(--x,30%) var(--y,30%), rgb(255 255 255 / .28), transparent 62%); transition:transform .8s var(--ease); mix-blend-mode:soft-light; }
+  .thumb .tg { position:absolute; left:1rem; top:1rem; color:#fff; } .thumb .play { position:absolute; right:1rem; bottom:1rem; width:3.25rem; height:3.25rem; border-radius:50%; background:var(--paper); color:var(--ink); display:grid; place-items:center; transform:scale(.8); opacity:0; transition:transform .3s var(--ease), opacity .3s var(--ease); } .thumb .play svg { width:1rem; margin-left:.15rem; }
+  .card:hover .thumb .art, .card:focus-within .thumb .art { transform:scale(1.15) translate(4%,3%); } .card:hover .play, .card:focus-within .play { transform:none; opacity:1; }
+  .meta { display:flex; justify-content:space-between; gap:1rem; align-items:baseline; padding-top:.9rem; } .meta h3 { font-size:1.25rem; letter-spacing:-.01em; } .meta span { color:var(--muted); font-variant-numeric:tabular-nums; }
+  .empty { padding:3rem 0; color:var(--muted); }
+  /* principles: stacking cards */
+  .princ { background:var(--ink); color:var(--paper); padding:6rem var(--pad); }
+  .princ h2 { font-size:clamp(2rem,1rem + 4vw,4.5rem); letter-spacing:-.04em; line-height:1; margin-bottom:3rem; max-width:16ch; }
+  .stack { display:grid; gap:1rem; } .pc { position:sticky; top:calc(var(--head) + var(--i) * 1.1rem); background:var(--ink-2); border:1px solid #2c2c33; border-radius:10px; padding:clamp(1.5rem,3vw,2.5rem); display:grid; grid-template-columns:5rem 1fr; gap:1rem 2rem; min-height:14rem; } .pc b { font:700 2.5rem/1 ui-monospace,monospace; color:var(--signal); } .pc h3 { font-size:clamp(1.5rem,1rem + 1.6vw,2.5rem); letter-spacing:-.025em; margin-bottom:.5rem; } .pc p { color:var(--muted-d); max-width:38rem; }
+  /* contact */
+  footer { background:var(--signal); color:var(--ink); padding:6rem var(--pad) 2.5rem; } footer p.k { font-weight:650; margin-bottom:1rem; }
+  footer .mail { display:block; font-size:clamp(1.75rem,.5rem + 6.6vw,7.5rem); letter-spacing:-.05em; line-height:1; font-weight:700; text-decoration:none; overflow-wrap:anywhere; } footer .mail:hover { text-decoration:underline; text-decoration-thickness:.06em; text-underline-offset:.12em; }
+  footer .acts { display:flex; flex-wrap:wrap; gap:.75rem; margin-top:2rem; align-items:center; } footer .btn { font:inherit; font-weight:650; min-height:3rem; padding:0 1.4rem; border-radius:999px; border:2px solid var(--ink); background:var(--ink); color:var(--paper); cursor:pointer; transition:transform .16s var(--ease); } footer .btn:active { transform:scale(.97); } footer .btn.o { background:transparent; color:var(--ink); }
+  footer .fine { margin-top:4rem; display:flex; flex-wrap:wrap; gap:.75rem 2rem; justify-content:space-between; font-size:.9375rem; }
+  /* case dialog */
+  dialog.case { width:min(72rem,calc(100% - 1.5rem)); max-height:calc(100dvh - 1.5rem); margin:auto; border:0; border-radius:12px; padding:0; background:var(--paper); color:var(--ink); overflow:auto; overscroll-behavior:contain; }
+  dialog.case::backdrop { background:rgb(8 8 10 / .78); }
+  .case .hero-art { aspect-ratio:16/6; max-height:46dvh; width:100%; background:linear-gradient(135deg,var(--c1),var(--c2)); position:relative; view-transition-name:case-art; } .case .hero-art .tag { position:absolute; left:1rem; top:1rem; color:#fff; }
+  .case .body { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:1.5rem 3rem; padding:clamp(1.25rem,3vw,2.5rem); } .case h2 { font-size:clamp(1.75rem,1rem + 3vw,3.5rem); letter-spacing:-.035em; line-height:1; } .case dl { display:grid; grid-template-columns:auto 1fr; gap:.35rem 1rem; margin:1.25rem 0 0; color:var(--muted); } .case dt { font-weight:650; color:var(--ink); } .case dd { margin:0; }
+  .case .nav { display:flex; justify-content:space-between; gap:.75rem; padding:0 clamp(1.25rem,3vw,2.5rem) clamp(1.25rem,3vw,2rem); } .case .nav button, .case .x { font:inherit; font-weight:650; min-height:2.75rem; padding:0 1.1rem; border:1.5px solid var(--ink); background:transparent; color:var(--ink); border-radius:999px; cursor:pointer; transition:background-color .2s var(--ease); } .case .nav button:hover, .case .x:hover { background:var(--ink); color:var(--paper); }
+  .case .x { position:absolute; right:1rem; top:1rem; z-index:2; background:var(--paper); }
+  .toast { position:fixed; left:50%; bottom:1.5rem; transform:translate(-50%,12px); background:var(--ink); color:var(--paper); padding:.75rem 1.1rem; border-radius:999px; opacity:0; pointer-events:none; transition:opacity .25s var(--ease), transform .25s var(--ease); z-index:60; } .toast[data-on="true"] { opacity:1; transform:translate(-50%,0); }
+  ::view-transition-group(case-art) { animation-duration:.5s; animation-timing-function:var(--ease); } ::view-transition-old(root),::view-transition-new(root) { animation-duration:.25s; }
+  @media (max-width:52rem) { .card,.card:nth-child(n) { grid-column:1 / -1; } .case .body { grid-template-columns:1fr; } .pc { grid-template-columns:1fr; position:static; } .scrollcue { display:none; } header.top nav a:not(.cta) { display:none; } .reel { height:auto; } .reel .stage { position:static; height:auto; padding-block:4rem; } }
+  @media (prefers-reduced-motion: reduce) { .thumb .art,.thumb .play { transition:none; } ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*) { animation:none !important; } .reel { height:auto; } .reel .stage { position:static; height:auto; padding-block:4rem; } .pc { position:static; } #progress { display:none; } .strip i { opacity:1; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#work">Skip to work</a>
+<header class="top"><a href="#top"><strong>Ines Duarte</strong></a><nav aria-label="Primary"><span class="clock" id="clock" aria-hidden="true">Lisbon</span><a href="#work">Work</a><a href="#approach">Approach</a><a class="cta" href="#contact">Contact</a></nav><span id="progress" aria-hidden="true"></span></header>
+<main id="top">
+  <section class="hero" aria-labelledby="h1">
+    <span class="scrollcue" aria-hidden="true">Scroll ↓</span>
+    <h1 id="h1"><span class="line"><span class="word">Motion</span></span> <span class="line"><span class="word">that</span> <span class="word">has</span></span> <span class="line"><span class="word">weight</span></span></h1>
+    <div class="row">
+      <p>Title sequences, product films and interface motion for studios that care how things move. Based in Lisbon. <span class="tag">Placeholder bio</span></p>
+      <ul class="roles" aria-label="Disciplines"><li>Title design</li><li>Product film</li><li>Interface motion</li><li>Art direction</li></ul>
+    </div>
+  </section>
+
+  <div class="reel" id="reel"><section class="stage" aria-label="Frames">
+    <h2>Frames that earn their seconds.</h2>
+    <div class="count"><div class="num" id="num" aria-label="120 projects, placeholder figure">000</div><p class="cap">Placeholder figure for this layout test. <span class="tag">Replace with the real count</span></p></div>
+    <div class="strip" id="strip" aria-hidden="true"></div>
+  </section></div>
+
+  <section class="work" id="work" aria-labelledby="work-h">
+    <div class="work-head"><h2 id="work-h">Selected work</h2>
+      <div class="filters" role="group" aria-label="Filter projects" id="filters"><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="title" aria-pressed="false">Title</button><button type="button" data-f="film" aria-pressed="false">Film</button><button type="button" data-f="ui" aria-pressed="false">Interface</button></div></div>
+    <ul class="grid" id="grid"></ul>
+    <p class="empty" id="empty" hidden>No projects in this category yet.</p>
+    <p class="sr" role="status" id="count-live"></p>
+  </section>
+
+  <section class="princ" id="approach" aria-labelledby="p-h">
+    <h2 id="p-h">How the work gets made.</h2>
+    <ol class="stack" style="list-style:none;padding:0;margin:0">
+      <li class="pc" style="--i:0"><b>01</b><div><h3>Start with the beat</h3><p>Timing is the idea. Rhythm is decided before any frame is designed. <span class="tag">Placeholder copy</span></p></div></li>
+      <li class="pc" style="--i:1"><b>02</b><div><h3>Weight over speed</h3><p>Things should feel like they have mass: eased, anticipated, settled. <span class="tag">Placeholder copy</span></p></div></li>
+      <li class="pc" style="--i:2"><b>03</b><div><h3>Cut what does not move the story</h3><p>If a flourish is not carrying meaning, it leaves the edit. <span class="tag">Placeholder copy</span></p></div></li>
+    </ol>
+  </section>
+</main>
+<footer id="contact"><p class="k">Available for commissions <span class="tag">Placeholder</span></p><a class="mail" id="mail" href="mailto:hello@example.com">hello@example.com</a>
+  <div class="acts"><button class="btn" type="button" id="copy">Copy email</button><a class="btn o" style="display:inline-flex;align-items:center;text-decoration:none" href="#top">Back to top ↑</a></div>
+  <div class="fine"><span>© Ines Duarte, fictional portfolio for a design test.</span><span>No client names, awards or press are claimed.</span></div></footer>
+
+<dialog class="case" id="case" aria-labelledby="case-h"><button class="x" type="button" id="case-x">Close</button><div class="hero-art" id="case-art"><span class="tag">Placeholder artwork</span></div>
+  <div class="body"><div><h2 id="case-h"></h2><dl id="case-dl"></dl></div><p id="case-p" style="font-size:1.125rem;color:var(--muted)"></p></div>
+  <div class="nav"><button type="button" id="prev"><span aria-hidden="true">←</span> Previous</button><button type="button" id="next">Next <span aria-hidden="true">→</span></button></div></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script>
+(() => {
+  document.documentElement.classList.add('js');
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const P = [
+    { t: 'Northlight', k: 'Title sequence', f: 'title', y: '2025', c: ['#ff4f1f', '#7a1d00'], r: 'Title design, animation', d: 'A placeholder case study. A real page would set the brief, the idea, the process and the result in a few honest paragraphs, with the work doing most of the talking.' },
+    { t: 'Fieldnotes', k: 'Product film', f: 'film', y: '2025', c: ['#1b3a5b', '#0b1522'], r: 'Direction, motion', d: 'Placeholder copy about a product film: pacing, the single idea it carries and how the edit was structured around one gesture.' },
+    { t: 'Loom', k: 'Interface motion', f: 'ui', y: '2024', c: ['#3b2f5c', '#14102a'], r: 'Motion systems', d: 'Placeholder copy about interface motion: tokens for duration and easing, and how reduced motion was designed in rather than bolted on.' },
+    { t: 'Tidemark', k: 'Title sequence', f: 'title', y: '2024', c: ['#0f6b63', '#06231f'], r: 'Title design', d: 'Placeholder copy about a title sequence for a fictional documentary series.' },
+    { t: 'Paper Plane', k: 'Interface motion', f: 'ui', y: '2024', c: ['#c0436a', '#3a0f20'], r: 'Prototype, motion', d: 'Placeholder copy about onboarding motion for a fictional messaging app.' },
+    { t: 'Quiet Hours', k: 'Product film', f: 'film', y: '2023', c: ['#b9892e', '#3a2706'], r: 'Direction, edit', d: 'Placeholder copy about a short brand film for a fictional sleep product.' },
+  ];
+  window.__ines = { reduced: reduce, lenis: null, filter: 'all', open: -1 };
+  const play = '<svg viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg>';
+  $('#grid').innerHTML = P.map((p, i) => `<li class="card" data-f="${p.f}" data-i="${i}"><button class="open" type="button" aria-haspopup="dialog"><span class="sr">Open case study: </span><div class="thumb" style="--c1:${p.c[0]};--c2:${p.c[1]};--x:${20 + i * 13}%;--y:${25 + (i % 3) * 20}%"><span class="art"></span><span class="tag tg">Placeholder</span><span class="play" aria-hidden="true">${play}</span></div><div class="meta"><h3>${p.t}</h3><span>${p.k} · ${p.y}</span></div></button></li>`).join('');
+
+  /* ---- toast, clock, copy ---- */
+  let tt; const toast = (m) => { const t = $('#toast'); t.textContent = m; t.dataset.on = 'true'; clearTimeout(tt); tt = setTimeout(() => (t.dataset.on = 'false'), 2200); };
+  const tick = () => { try { $('#clock').textContent = 'Lisbon ' + new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Lisbon' }).format(new Date()); } catch (e) {} }; tick(); setInterval(tick, 30000);
+  $('#copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText($('#mail').textContent); toast('Email copied'); } catch (e) { toast('Copy is unavailable here; select the address instead'); } });
+
+  /* ---- filter with a view-transition morph ---- */
+  const morph = (fn) => (document.startViewTransition && !reduce ? document.startViewTransition(fn) : fn());
+  $('#filters').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return; const f = b.dataset.f; __ines.filter = f;
+    $$('#filters button').forEach((x) => x.setAttribute('aria-pressed', x === b));
+    morph(() => { let n = 0; $$('.card').forEach((c) => { const show = f === 'all' || c.dataset.f === f; c.hidden = !show; if (show) n++; }); $('#empty').hidden = n > 0; $('#count-live').textContent = n + (n === 1 ? ' project' : ' projects') + ' shown'; });
+    setTimeout(() => window.ScrollTrigger && ScrollTrigger.refresh(), 60);
+  });
+
+  /* ---- case dialog: the thumbnail morphs into the hero artwork ---- */
+  const dlg = $('#case'); let cur = -1, opener = null;
+  const fill = (i) => { cur = i; __ines.open = i; const p = P[i]; $('#case-art').style.setProperty('--c1', p.c[0]); $('#case-art').style.setProperty('--c2', p.c[1]); $('#case-h').textContent = p.t; $('#case-p').textContent = p.d; $('#case-dl').innerHTML = `<dt>Type</dt><dd>${p.k}</dd><dt>Year</dt><dd>${p.y}</dd><dt>Role</dt><dd>${p.r}</dd><dt>Client</dt><dd>Placeholder client</dd>`; };
+  const visible = () => $$('.card').filter((c) => !c.hidden).map((c) => +c.dataset.i);
+  function openCase(i, btn) {
+    opener = btn; const th = $('.thumb', btn); const go = () => { if (th) th.style.viewTransitionName = ''; fill(i); dlg.showModal(); dlg.scrollTop = 0; };
+    if (document.startViewTransition && !reduce && th) { th.style.viewTransitionName = 'case-art'; document.startViewTransition(go); } else go();
+  }
+  function closeCase() { const th = opener && $('.thumb', opener); const end = () => { dlg.close(); if (th) th.style.viewTransitionName = ''; }; if (document.startViewTransition && !reduce && th && th.getBoundingClientRect().height) { $('#case-art').style.viewTransitionName = 'none'; th.style.viewTransitionName = 'case-art'; const t = document.startViewTransition(() => { dlg.close(); }); t.finished.finally(() => { th.style.viewTransitionName = ''; $('#case-art').style.viewTransitionName = ''; }); } else end(); }
+  $('#grid').addEventListener('click', (e) => { const b = e.target.closest('button.open'); if (b) openCase(+b.closest('.card').dataset.i, b); });
+  $('#case-x').addEventListener('click', closeCase); dlg.addEventListener('cancel', (e) => { e.preventDefault(); closeCase(); }); dlg.addEventListener('click', (e) => e.target === dlg && closeCase());
+  dlg.addEventListener('close', () => { __ines.open = -1; opener && opener.focus({ preventScroll: true }); window.__ines.lenis && __ines.lenis.start(); });
+  dlg.addEventListener('close', () => {}); dlg.addEventListener('toggle', () => {});
+  const step = (d) => { const v = visible(), k = v.indexOf(cur), n = v[(k + d + v.length) % v.length]; fill(n); opener = $(`.card[data-i="${n}"] button.open`); dlg.scrollTop = 0; };
+  $('#next').addEventListener('click', () => step(1)); $('#prev').addEventListener('click', () => step(-1));
+  dlg.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') step(1); else if (e.key === 'ArrowLeft') step(-1); });
+  new MutationObserver(() => { if (dlg.open) window.__ines.lenis && __ines.lenis.stop(); }).observe(dlg, { attributes: true, attributeFilter: ['open'] });
+
+  /* ---- film strip frames ---- */
+  const strip = $('#strip'); strip.innerHTML = Array.from({ length: 24 }, (_, i) => `<i style="height:${30 + Math.abs(Math.sin(i * 1.3)) * 70}%"></i>`).join('');
+
+  /* ---- motion: one engine (GSAP) + Lenis; reduced motion leaves a complete static page ---- */
+  if (reduce) { $('#num').textContent = '120'; return; }
+  gsap.registerPlugin(ScrollTrigger);
+  const lenis = new Lenis({ autoRaf: false, lerp: .1 }); window.__lenis = __ines.lenis = lenis;
+  lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add((t) => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
+  $$('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => { const id = a.getAttribute('href'); if (id.length > 1 && $(id)) { e.preventDefault(); lenis.scrollTo($(id), { offset: id === '#top' ? 0 : 0, duration: 1.2 }); } else if (id === '#top') { e.preventDefault(); lenis.scrollTo(0); } }));
+  gsap.to('#progress', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: true } });
+  const mm = gsap.matchMedia();
+  mm.add('(min-width: 52.0625rem)', () => {
+    const tl = gsap.timeline({ scrollTrigger: { trigger: '#reel', start: 'top top', end: 'bottom bottom', scrub: true } }), n = { v: 0 };
+    tl.to(n, { v: 120, ease: 'none', duration: 1, onUpdate: () => { $('#num').textContent = String(Math.round(n.v)).padStart(3, '0'); } }, 0)
+      .to('#strip i', { opacity: 1, scaleY: 1, stagger: { each: .035 }, ease: 'none', duration: .5 }, 0)
+      .from('.reel h2', { y: 40, ease: 'none', duration: .3 }, 0);
+    gsap.from('.pc', { opacity: .001, y: 40, stagger: .12, duration: .8, ease: 'power3.out', scrollTrigger: { trigger: '.stack', start: 'top 80%', once: true } });
+    return () => { $('#num').textContent = '120'; gsap.set(['#strip i', '.reel h2', '.pc'], { clearProps: 'all' }); };
+  });
+  mm.add('(max-width: 52rem)', () => { $('#num').textContent = '120'; $$('#strip i').forEach((i) => (i.style.opacity = 1)); return () => $$('#strip i').forEach((i) => (i.style.opacity = '')); });
+  /* hero: line-mask reveal, then the whole hero eases back as you leave it */
+  gsap.from('.hero .word', { yPercent: 115, duration: 1.1, ease: 'power4.out', stagger: .07, delay: .1 });
+  gsap.from('.hero .row > *', { opacity: 0, y: 20, duration: .8, ease: 'power3.out', delay: .7, stagger: .1 });
+  gsap.to('.hero h1', { yPercent: -8, opacity: .35, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  /* work cards: reveal and a gentle parallax on the artwork inside each thumb */
+  $$('.card').forEach((c) => { gsap.from(c, { opacity: .001, y: 48, duration: .9, ease: 'power3.out', scrollTrigger: { trigger: c, start: 'top 88%', once: true } }); gsap.fromTo($('.art', c), { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: c, start: 'top bottom', end: 'bottom top', scrub: true } }); });
+  gsap.from('footer .mail', { yPercent: 40, opacity: .001, duration: 1, ease: 'power4.out', scrollTrigger: { trigger: 'footer', start: 'top 75%', once: true } });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "italic-serif-display",
+        "value": "*",
+        "files": [
+          "tests/implementations/8-lumen-story/**"
+        ],
+        "createdAt": "2026-12-12T13:55:07.062Z",
+        "reason": "Deliberate editorial serif identity for the warm lamp page; judged by context"
+      },
+      {
+        "rule": "hero-eyebrow-chip",
+        "value": "*",
+        "files": [
+          "tests/implementations/8-lumen-story/**"
+        ],
+        "createdAt": "2026-12-12T13:55:07.081Z",
+        "reason": "Chip is the required Fictional product placeholder label (skill Floor)"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "tests/implementations/10-saas-interactive/**",
+          "tests/implementations/8-lumen-story/**"
+        ],
+        "createdAt": "2026-12-12T13:55:07.096Z",
+        "reason": "Full-bleed sections already have clamp side padding; detector false positive on sticky/centred layouts. Real hits (faq, dialog) were fixed"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "tests/implementations/1-enterprise-saas/**"
+        ],
+        "createdAt": "2026-12-12T14:29:23.449Z",
+        "reason": "2px inset segmented control is a standard pattern; the buttons have their own 0.75rem inline padding"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "tests/implementations/3-portfolio/**"
+        ],
+        "createdAt": "2026-12-12T14:29:23.468Z",
+        "reason": "Sections and cards use clamp() padding (1.25rem to 4rem); detector reads grid children as flush"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "tests/implementations/6-simple-landing/**"
+        ],
+        "createdAt": "2026-12-12T14:29:23.485Z",
+        "reason": "Dark section pads its heading with 4rem inside a centred wrapper; false positive"
+      },
+      {
+        "rule": "hero-eyebrow-chip",
+        "value": "*",
+        "files": [
+          "tests/implementations/3-portfolio/**"
+        ],
+        "createdAt": "2026-12-12T14:29:23.501Z",
+        "reason": "Vertical Scroll cue at the viewport edge, not an eyebrow chip above the headline"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "tests/implementations/3-portfolio/**"
+        ],
+        "createdAt": "2026-12-12T14:29:23.516Z",
+        "reason": "Paper and ink identity carried over from the original brief; chosen for a print-like motion portfolio"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "tests/implementations/6-simple-landing/**"
+        ],
+        "createdAt": "2026-12-12T14:29:23.532Z",
+        "reason": "Warm paper is the subject: a neighbourhood bakery page"
+      },
+      {
+        "rule": "overused-font",
+        "value": "*",
+        "files": [
+          "tests/implementations/5-brand-redesign/**"
+        ],
+        "createdAt": "2026-12-12T14:29:23.548Z",
+        "reason": "Inter is the existing brand font token (--font); a brand redesign must preserve it"
+      },
+      {
+        "rule": "radial-halo",
+        "value": "*",
+        "files": [
+          "tests/implementations/6-simple-landing/**"
+        ],
+        "createdAt": "2026-12-12T14:29:23.564Z",
+        "reason": "Highlight on a drawn loaf illustration, not a decorative page halo"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "tests/implementations/4-ai-landing/**"
+        ],
+        "createdAt": "2026-12-12T14:29:34.955Z",
+        "reason": "FAQ disclosures: summary rows are 3.5rem tall with centred text; the detector reads the closed details-content as flush. Padding was added and did not change the result"
+      }
+    ]
+  }
+}

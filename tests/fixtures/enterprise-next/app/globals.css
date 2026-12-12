@@ -1,0 +1,5 @@
+@import "tailwindcss";
+@theme { --color-brand-500: #2f5bea; --spacing: 4px; }
+:root { --bg:#fff; --text:#17171c; }
+@media (prefers-reduced-motion: reduce) { * { transition-duration: 1ms !important; } }
+:focus-visible { outline: 2px solid #2f5bea; }

@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plotline — project tracker (fictional SaaS, interaction test)</title>
+<meta name="description" content="Interaction test page for a fictional project tracker: native CSS scroll-driven animation, a keyboard command palette, a morphing demo and an animated pricing toggle. All product details are placeholders.">
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --bg:#f6f7f3; --card:#ffffff; --ink:#14201b; --muted:#53615a; --line:#dde2da; --green:#0b6b4b; --green-d:#08523a; --mint:#d9efe4; --coral:#e2502f; --sun:#f4c542;
+    --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif; --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+    --ease:cubic-bezier(.23,1,.32,1); --pad:clamp(1.25rem,4vw,4rem); --head:4rem; --r:14px;
+  }
+  *,*::before,*::after { box-sizing:border-box; }
+  html { scroll-padding-top:calc(var(--head) + 1rem); scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:1.0625rem/1.6 var(--sans); -webkit-font-smoothing:antialiased; }
+  h1,h2,h3,p,ul { margin:0; } ul { padding:0; list-style:none; } a { color:inherit; }
+  :focus-visible { outline:3px solid var(--green); outline-offset:3px; border-radius:4px; }
+  .skip { position:absolute; left:-999px; } .skip:focus { left:1rem; top:1rem; z-index:99; background:var(--ink); color:#fff; padding:.6rem .9rem; border-radius:6px; }
+  .tag { display:inline-block; font:600 .75rem/1 var(--mono); letter-spacing:.05em; text-transform:uppercase; padding:.35rem .5rem; border:1px dashed currentColor; border-radius:4px; color:var(--muted); }
+  .kbd { font:600 .8125rem/1 var(--mono); padding:.3rem .45rem; border:1px solid var(--line); border-bottom-width:2px; border-radius:5px; background:#fff; color:var(--ink); }
+
+  /* nav + scroll progress: native scroll() timelines */
+  .nav { position:sticky; top:0; z-index:30; height:var(--head); display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:0 var(--pad); border-bottom:1px solid transparent; background:transparent; }
+  .nav .bar { position:absolute; left:0; right:0; bottom:-1px; height:2px; background:var(--green); transform:scaleX(0); transform-origin:0 50%; }
+  .logo { font-weight:800; letter-spacing:-.04em; font-size:1.375rem; text-decoration:none; display:inline-flex; align-items:center; gap:.5rem; min-height:2.75rem; }
+  .logo i { width:1.25rem; height:1.25rem; border-radius:6px; background:conic-gradient(from 210deg,var(--green),#35b389,var(--green)); display:block; }
+  .nav ul { display:flex; gap:.25rem; } .nav ul a { display:inline-flex; align-items:center; min-height:2.75rem; padding:0 .8rem; text-decoration:none; border-radius:8px; color:var(--muted); font-weight:500; transition:background-color .2s var(--ease), color .2s var(--ease); }
+  .nav ul a:hover { background:rgb(11 107 75 / .08); color:var(--ink); }
+  .nav .actions { display:flex; align-items:center; gap:.5rem; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:.6rem; min-height:2.75rem; padding:0 1.15rem; border-radius:10px; border:1px solid var(--green); background:var(--green); color:#fff; font:600 1rem var(--sans); text-decoration:none; cursor:pointer; transition:background-color .2s var(--ease), transform .16s var(--ease); }
+  .btn { white-space:nowrap; } .btn:hover { background:var(--green-d); } .btn:active { transform:scale(.97); }
+  .btn.ghost { background:#fff; color:var(--ink); border-color:var(--line); } .btn.ghost:hover { background:#f0f3ee; }
+  .btn.big { min-height:3.25rem; padding:0 1.5rem; font-size:1.0625rem; }
+
+  /* hero */
+  .hero { padding:4.5rem var(--pad) 2rem; max-width:80rem; margin:0 auto; text-align:center; }
+  .eyebrow { display:inline-flex; align-items:center; gap:.5rem; font-weight:600; font-size:.9375rem; color:var(--green); background:var(--mint); padding:.4rem .8rem; border-radius:999px; }
+  .hero h1 { font-size:clamp(2.75rem,1rem + 6.4vw,6.25rem); line-height:.98; letter-spacing:-.05em; font-weight:800; margin:1.25rem auto 0; max-width:15ch; }
+  .hero h1 .u { position:relative; white-space:nowrap; color:var(--green); }
+  .hero h1 .u svg { position:absolute; left:0; bottom:-.12em; width:100%; height:.28em; overflow:visible; }
+  .hero h1 .u path { fill:none; stroke:var(--coral); stroke-width:6; stroke-linecap:round; stroke-dasharray:420; stroke-dashoffset:420; animation:draw .9s .5s var(--ease) forwards; }
+  @keyframes draw { to { stroke-dashoffset:0; } }
+  .hero .lede { max-width:40rem; margin:1.5rem auto 0; font-size:1.25rem; color:var(--muted); }
+  .hero .cta { display:flex; gap:.75rem; justify-content:center; flex-wrap:wrap; margin-top:2rem; }
+  .hero .note { margin-top:1rem; font-size:.9375rem; color:var(--muted); }
+
+  /* product demo */
+  .demo-wrap { max-width:68rem; margin:3.5rem auto 0; perspective:1600px; }
+  .app { background:var(--card); border:1px solid var(--line); border-radius:18px; box-shadow:0 1px 0 rgb(255 255 255 / .8) inset, 0 30px 60px -30px rgb(20 32 27 / .35), 0 8px 20px -12px rgb(20 32 27 / .2); text-align:left; overflow:hidden; transform-origin:50% 100%; animation:app-in .9s .15s var(--ease) both; }
+  @keyframes app-in { from { transform:rotateX(14deg) translateY(36px) scale(.96); } }
+  .app-top { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.75rem 1rem; border-bottom:1px solid var(--line); background:#fbfcfa; flex-wrap:wrap; }
+  .app-top .crumb { display:flex; align-items:center; gap:.6rem; font-weight:600; } .dots { display:flex; gap:.35rem; } .dots i { width:.7rem; height:.7rem; border-radius:50%; background:#d8ddd5; }
+  [role="tablist"] { display:flex; gap:.25rem; padding:.25rem; background:#eef1ec; border-radius:10px; }
+  [role="tab"] { min-height:2.5rem; padding:0 1rem; border:0; border-radius:8px; background:transparent; color:var(--muted); font:600 .9375rem var(--sans); cursor:pointer; transition:background-color .2s var(--ease), color .2s var(--ease); }
+  [role="tab"][aria-selected="true"] { background:#fff; color:var(--ink); box-shadow:0 1px 2px rgb(20 32 27 / .15); }
+  .panel { padding:1rem; overflow-x:auto; }
+  .tasks { display:grid; gap:.6rem; min-width:0; }
+  .tasks .colh { font:600 .8125rem var(--mono); letter-spacing:.05em; text-transform:uppercase; color:var(--muted); padding:.25rem .25rem .5rem; display:flex; justify-content:space-between; }
+  .task { view-transition-name:var(--vt); display:flex; align-items:center; gap:.75rem; background:#fff; border:1px solid var(--line); border-radius:10px; padding:.7rem .85rem; font-weight:500; min-width:0; }
+  .task .t { flex:1; min-width:0; overflow-wrap:anywhere; }
+  .task .pill { font:600 .75rem var(--sans); padding:.25rem .5rem; border-radius:999px; white-space:nowrap; background:var(--mint); color:var(--green-d); }
+  .task[data-s="doing"] .pill { background:#fdf0c4; color:#6d5400; } .task[data-s="todo"] .pill { background:#e8ebf0; color:#3b4656; }
+  .av { width:1.75rem; height:1.75rem; border-radius:50%; display:grid; place-items:center; font:700 .75rem var(--sans); color:#fff; background:var(--c); flex:none; }
+  /* views: one DOM, three layouts, morphed by the View Transitions API */
+  .tasks[data-view="list"] { grid-template-columns:1fr; } .tasks[data-view="list"] .colh { display:none; }
+  .tasks[data-view="board"] { grid-template-columns:repeat(3,minmax(10rem,1fr)); grid-auto-flow:row; align-items:start; min-width:34rem; }
+  .tasks[data-view="board"] .colh:nth-of-type(1), .tasks[data-view="board"] .task[data-s="todo"] { grid-column:1; }
+  .tasks[data-view="board"] .colh:nth-of-type(2), .tasks[data-view="board"] .task[data-s="doing"] { grid-column:2; }
+  .tasks[data-view="board"] .colh:nth-of-type(3), .tasks[data-view="board"] .task[data-s="done"] { grid-column:3; }
+  .tasks[data-view="board"] .colh { grid-row:1; } .tasks[data-view="board"] .task { flex-wrap:wrap; } .tasks[data-view="board"] .task .pill { display:none; }
+  .tasks[data-view="timeline"] { grid-template-columns:repeat(12,minmax(2.5rem,1fr)); min-width:38rem; }
+  .tasks[data-view="timeline"] .colh { display:none; } .tasks[data-view="timeline"] .task { grid-column:var(--st) / span var(--ln); border-left:4px solid var(--green); } .tasks[data-view="timeline"] .task .pill, .tasks[data-view="timeline"] .task .av { display:none; }
+  .tasks[data-view="timeline"] .task[data-s="doing"] { border-left-color:var(--sun); } .tasks[data-view="timeline"] .task[data-s="todo"] { border-left-color:#9aa6b6; }
+  .hint { padding:.5rem 1rem 1rem; color:var(--muted); font-size:.9375rem; display:flex; gap:.5rem; align-items:center; flex-wrap:wrap; }
+  ::view-transition-group(*) { animation-duration:.5s; animation-timing-function:var(--ease); }
+  ::view-transition-old(root), ::view-transition-new(root) { animation:none; mix-blend-mode:normal; }
+
+  /* sections */
+  section { padding:6rem clamp(1.25rem,4vw,4rem); } .wrap { max-width:72rem; margin:0 auto; }
+  h2 { font-size:clamp(2rem,1rem + 3.4vw,3.75rem); line-height:1.02; letter-spacing:-.045em; font-weight:800; max-width:18ch; }
+  .sub { color:var(--muted); font-size:1.1875rem; margin-top:1rem; max-width:38rem; }
+  .kicker { font:600 .8125rem var(--mono); letter-spacing:.06em; text-transform:uppercase; color:var(--green); margin-bottom:1rem; display:block; }
+
+  /* how it works: sticky heading + steps that light up with the scroll */
+  .how .wrap { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:clamp(2rem,6vw,6rem); }
+  .how .sticky { position:sticky; top:calc(var(--head) + 3rem); align-self:start; }
+  .steps { display:grid; gap:2.5rem; counter-reset:s; } .step { counter-increment:s; padding:1.5rem 0 1.5rem 3.5rem; position:relative; border-top:1px solid var(--line); }
+  .step::before { content:counter(s); position:absolute; left:0; top:1.25rem; width:2.25rem; height:2.25rem; border-radius:50%; display:grid; place-items:center; background:var(--mint); color:var(--green-d); font-weight:700; }
+  .step h3 { font-size:1.5rem; letter-spacing:-.03em; margin-bottom:.4rem; } .step p { color:var(--muted); }
+
+  /* bento */
+  .bento { display:grid; grid-template-columns:repeat(6,1fr); gap:1rem; margin-top:3rem; }
+  .card { position:relative; background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:1.5rem; overflow:hidden; isolation:isolate; }
+  .card::before { content:""; position:absolute; inset:0; z-index:-1; opacity:0; transition:opacity .3s var(--ease); background:radial-gradient(20rem 20rem at var(--mx,50%) var(--my,0%), rgb(11 107 75 / .1), transparent 65%); }
+  .card:hover::before { opacity:1; }
+  .card h3 { font-size:1.25rem; letter-spacing:-.025em; } .card p { color:var(--muted); margin-top:.4rem; font-size:1rem; }
+  .c1 { grid-column:span 4; } .c2 { grid-column:span 2; } .c3 { grid-column:span 2; } .c4 { grid-column:span 2; } .c5 { grid-column:span 2; } .c6 { grid-column:span 6; }
+  .viz { margin-top:1.25rem; min-height:7rem; display:flex; align-items:flex-end; gap:.5rem; }
+  .viz.bars { height:8rem; } .bars i { flex:1; background:linear-gradient(var(--green),#35b389); border-radius:6px 6px 0 0; height:var(--h); transform-origin:50% 100%; }
+  .chips { display:flex; flex-wrap:wrap; gap:.5rem; align-items:flex-start; }
+  .chip { display:inline-flex; align-items:center; gap:.5rem; min-height:2.5rem; padding:0 .9rem; border:1px solid var(--line); border-radius:999px; background:#fff; font:600 .9375rem var(--sans); cursor:pointer; transition:background-color .2s var(--ease), border-color .2s var(--ease); }
+  .chip[aria-pressed="true"] { background:var(--mint); border-color:var(--green); color:var(--green-d); } .chip i { width:.5rem; height:.5rem; border-radius:50%; background:#b7c0b9; } .chip[aria-pressed="true"] i { background:var(--green); }
+  .gantt { display:grid; gap:.5rem; width:100%; } .gantt i { display:block; height:1.5rem; border-radius:6px; background:linear-gradient(90deg,var(--green),#35b389); margin-left:var(--o); width:var(--w); transform-origin:0 50%; }
+  @media (max-width:60rem) { .how .wrap { grid-template-columns:1fr; } .how .sticky { position:static; } .c1,.c2,.c3,.c4,.c5 { grid-column:span 3; } }
+  @media (max-width:40rem) { .bento { grid-template-columns:1fr; } .bento .card { grid-column:auto !important; } .nav ul { display:none; } #kbd-hint { display:none; } .nav .btn { padding:0 .85rem; } }
+
+  /* pricing */
+  .switch { display:inline-flex; align-items:center; gap:.75rem; margin-top:1.75rem; font-weight:600; }
+  .switch button { position:relative; width:3.5rem; min-height:2.5rem; border:0; background:transparent; cursor:pointer; padding:0; }
+  .switch button::before { content:""; position:absolute; left:0; right:0; top:50%; height:1.75rem; margin-top:-.875rem; border-radius:999px; background:#c5cdc6; transition:background-color .25s var(--ease); }
+  .switch button::after { content:""; position:absolute; left:.2rem; top:50%; width:1.35rem; height:1.35rem; margin-top:-.675rem; border-radius:50%; background:#fff; box-shadow:0 1px 3px rgb(0 0 0 / .3); transition:transform .3s var(--ease); }
+  .switch button[aria-checked="true"]::before { background:var(--green); } .switch button[aria-checked="true"]::after { transform:translateX(1.75rem); }
+  .save { font-size:.875rem; color:var(--green-d); background:var(--mint); padding:.25rem .5rem; border-radius:999px; }
+  .plans { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-top:2.5rem; align-items:stretch; }
+  .plan { background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:1.75rem; display:flex; flex-direction:column; gap:1rem; }
+  .plan.pop { border-color:var(--green); box-shadow:0 0 0 1px var(--green), 0 20px 40px -24px rgb(11 107 75 / .5); }
+  .plan h3 { font-size:1.25rem; } .price { font-size:3rem; font-weight:800; letter-spacing:-.05em; line-height:1; font-variant-numeric:tabular-nums; } .price small { font-size:1rem; font-weight:500; color:var(--muted); letter-spacing:0; }
+  .plan ul { display:grid; gap:.5rem; color:var(--muted); flex:1; } .plan li::before { content:"✓"; color:var(--green); font-weight:700; margin-right:.6rem; }
+  @media (max-width:60rem) { .plans { grid-template-columns:1fr; } }
+
+  /* faq: animated disclosure (progressive: needs interpolate-size) */
+  .faq { max-width:48rem; margin-top:2.5rem; padding-top:.5rem; border-top:1px solid var(--line); }
+  details { border-bottom:1px solid var(--line); interpolate-size:allow-keywords; }
+  summary { list-style:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:1rem; min-height:3.5rem; font-weight:600; font-size:1.125rem; } summary::-webkit-details-marker { display:none; }
+  summary::after { content:"+"; font-size:1.5rem; line-height:1; transition:transform .3s var(--ease); } details[open] summary::after { transform:rotate(45deg); }
+  details::details-content { block-size:0; overflow:hidden; transition:block-size .35s var(--ease), content-visibility .35s allow-discrete; } details[open]::details-content { block-size:auto; }
+  details p { color:var(--muted); padding:0 0 1.25rem; max-width:40rem; }
+
+  .final { background:var(--ink); color:#fff; text-align:center; border-radius:24px; margin:0 var(--pad) 3rem; padding:5rem 1.5rem; }
+  .final h2 { max-width:16ch; margin:0 auto; } .final p { color:#b9c4bd; margin:1rem auto 2rem; max-width:34rem; }
+  .final .btn { background:#fff; color:var(--ink); border-color:#fff; } .final .btn:hover { background:var(--mint); }
+  footer { padding:2rem var(--pad) 3rem; color:var(--muted); display:flex; flex-wrap:wrap; gap:1rem 2rem; justify-content:space-between; font-size:.9375rem; }
+  footer a { display:inline-flex; align-items:center; min-height:2.75rem; }
+
+  /* command palette */
+  dialog#palette { width:min(38rem,calc(100vw - 2rem)); margin:12svh auto auto; border:1px solid var(--line); border-radius:16px; background:#fff; color:var(--ink); box-shadow:0 40px 80px -20px rgb(20 32 27 / .45); overflow:hidden; padding:.5rem; }
+  dialog#palette::backdrop { background:rgb(20 32 27 / .45); backdrop-filter:blur(3px); }
+  dialog#palette[open] { animation:pal-in .22s var(--ease); } dialog#palette[open]::backdrop { animation:fade .22s var(--ease); }
+  @keyframes pal-in { from { opacity:0; transform:translateY(-10px) scale(.98); } } @keyframes fade { from { opacity:0; } }
+  .pal input { width:100%; min-height:3.5rem; border:0; border-bottom:1px solid var(--line); padding:0 1.25rem; font:1.0625rem var(--sans); outline:none; }
+  .pal input:focus-visible { box-shadow:inset 0 -2px 0 var(--green); }
+  .pal ul { max-height:min(22rem,50svh); overflow-y:auto; padding:.5rem; }
+  .pal li { display:flex; justify-content:space-between; align-items:center; gap:1rem; min-height:2.75rem; padding:0 .85rem; border-radius:8px; cursor:pointer; }
+  .pal li[aria-selected="true"] { background:var(--mint); color:var(--green-d); } .pal li small { color:var(--muted); font:500 .8125rem var(--mono); }
+  .pal .foot { display:flex; gap:1rem; padding:.7rem 1.25rem .4rem; border-top:1px solid var(--line); color:var(--muted); font-size:.875rem; }
+  .pal .empty { padding:1.5rem; color:var(--muted); text-align:center; }
+
+  /* scroll-driven animations (native CSS). Without support or with reduced motion everything is simply visible. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .nav { animation:nav-bg linear both; animation-timeline:scroll(root block); animation-range:0px 120px; }
+      .nav .bar { animation:grow linear both; animation-timeline:scroll(root block); }
+      .reveal { animation:rise linear both; animation-timeline:view(); animation-range:entry 5% entry calc(45% + var(--d,0%)); }
+      .demo-wrap .app { animation:app-in .9s .15s var(--ease) both, recede linear both; animation-timeline:auto, scroll(root block); animation-range:normal, 0px 70svh; }
+      .step { animation:lit linear both; animation-timeline:view(); animation-range:cover 10% cover 55%; }
+      .bars i { animation:grow-y linear both; animation-timeline:view(); animation-range:entry 20% entry 90%; }
+      .gantt i { animation:grow linear both; animation-timeline:view(); animation-range:entry 20% entry 95%; }
+    }
+  }
+  @keyframes nav-bg { to { background:rgb(246 247 243 / .88); border-bottom-color:var(--line); backdrop-filter:blur(10px); } }
+  @keyframes grow { to { transform:scaleX(1); } } .gantt i { transform:scaleX(0); } .nav .bar { }
+  @keyframes grow-y { from { transform:scaleY(.05); } to { transform:scaleY(1); } }
+  @keyframes rise { from { transform:translateY(40px); } to { transform:none; } } /* transform only: fading text makes the unscrolled/captured/printed state fail contrast and can hide content */
+  @keyframes recede { to { transform:translateY(-16px) scale(.975); } }
+  @keyframes lit { from { border-top-color:var(--line); } to { border-top-color:var(--green); } }
+  @media print { .nav { position:static; } .reveal, .step, .bars i, .gantt i, .app { animation:none !important; transform:none !important; opacity:1 !important; } }
+  /* fallback so unsupported browsers still show finished graphics */
+  @supports not (animation-timeline: view()) { .gantt i { transform:none; } .nav .bar { display:none; } }
+  @media (prefers-reduced-motion: reduce) { .gantt i { transform:none; } .nav .bar { display:none; } html { scroll-behavior:auto; } .hero h1 .u path { animation:none; stroke-dashoffset:0; } .app { animation:none; } *,*::before,*::after { transition-duration:.01ms !important; } ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation:none !important; } dialog#palette[open], dialog#palette[open]::backdrop { animation:none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Primary">
+  <a class="logo" href="#top"><i></i>Plotline</a>
+  <ul><li><a href="#how">How it works</a></li><li><a href="#features">Features</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#faq">FAQ</a></li></ul>
+  <div class="actions"><button class="btn ghost" id="open-pal" type="button" aria-haspopup="dialog">Search <span class="kbd" id="kbd-hint">⌘K</span></button><a class="btn" href="#pricing">Start free</a></div>
+  <span class="bar" aria-hidden="true"></span>
+</nav>
+
+<main id="main">
+  <header class="hero" id="top">
+    <span class="eyebrow">Fictional product · interaction test</span>
+    <h1>Plan work the way it actually <span class="u">flows.<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 C 50 4, 110 4, 197 11"/></svg></span></h1>
+    <p class="lede">Plotline is a project tracker that lets one list become a board, a timeline or a plan, without re-entering a single task.</p>
+    <div class="cta"><a class="btn big" href="#pricing">Start free</a><button class="btn big ghost" type="button" data-go="#demo-tabs">Try the demo ↓</button></div>
+    <p class="note"><span class="tag">Placeholder</span> No real product, signup or data behind this page.</p>
+
+    <div class="demo-wrap">
+      <div class="app" id="demo">
+        <div class="app-top">
+          <div class="crumb"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>Launch plan</div>
+          <div role="tablist" aria-label="Project view" id="demo-tabs">
+            <button role="tab" id="tab-board" aria-selected="true" aria-controls="panel" data-view="board" tabindex="0">Board</button>
+            <button role="tab" id="tab-list" aria-selected="false" aria-controls="panel" data-view="list" tabindex="-1">List</button>
+            <button role="tab" id="tab-timeline" aria-selected="false" aria-controls="panel" data-view="timeline" tabindex="-1">Timeline</button>
+          </div>
+        </div>
+        <div class="panel" id="panel" role="tabpanel" aria-labelledby="tab-board" tabindex="0">
+          <div class="tasks" id="tasks" data-view="board">
+            <div class="colh"><span>To do</span><span>3</span></div><div class="colh"><span>Doing</span><span>3</span></div><div class="colh"><span>Done</span><span>2</span></div>
+            <div class="task" data-s="todo" style="--vt:t1;--st:1;--ln:3"><span class="t">Write launch brief</span><span class="pill">To do</span><span class="av" style="--c:#0b6b4b">AK</span></div>
+            <div class="task" data-s="todo" style="--vt:t2;--st:2;--ln:4"><span class="t">Draft pricing page copy</span><span class="pill">To do</span><span class="av" style="--c:#6335c9">MJ</span></div>
+            <div class="task" data-s="todo" style="--vt:t3;--st:5;--ln:3"><span class="t">Plan beta invite wave</span><span class="pill">To do</span><span class="av" style="--c:#b13a1e">LS</span></div>
+            <div class="task" data-s="doing" style="--vt:t4;--st:3;--ln:5"><span class="t">Design onboarding flow</span><span class="pill">Doing</span><span class="av" style="--c:#0b6b4b">AK</span></div>
+            <div class="task" data-s="doing" style="--vt:t5;--st:4;--ln:4"><span class="t">Build import wizard</span><span class="pill">Doing</span><span class="av" style="--c:#2a56b3">RP</span></div>
+            <div class="task" data-s="doing" style="--vt:t6;--st:7;--ln:4"><span class="t">QA checklist pass</span><span class="pill">Doing</span><span class="av" style="--c:#6335c9">MJ</span></div>
+            <div class="task" data-s="done" style="--vt:t7;--st:1;--ln:2"><span class="t">Kickoff and scope</span><span class="pill">Done</span><span class="av" style="--c:#b13a1e">LS</span></div>
+            <div class="task" data-s="done" style="--vt:t8;--st:2;--ln:3"><span class="t">Brand and tokens</span><span class="pill">Done</span><span class="av" style="--c:#2a56b3">RP</span></div>
+          </div>
+        </div>
+        <p class="hint"><span class="tag">Placeholder data</span> Switch views and watch the same eight tasks morph. Arrow keys move between tabs.</p>
+      </div>
+    </div>
+  </header>
+
+  <section class="how" id="how" aria-labelledby="how-h">
+    <div class="wrap">
+      <div class="sticky reveal"><span class="kicker">How it works</span><h2 id="how-h">One list. Every view.</h2><p class="sub">Capture tasks once. Plotline keeps them in sync whichever way you like to look at the work.</p></div>
+      <ol class="steps" style="list-style:none;margin:0;padding:0">
+        <li class="step"><h3>Capture fast</h3><p>Type a task, hit enter, keep going. Everything is reachable from the keyboard.</p></li>
+        <li class="step"><h3>Shape the view</h3><p>Flip between board, list and timeline. The tasks move with you, nothing is re-entered.</p></li>
+        <li class="step"><h3>Ship together</h3><p>Share a view with the team and keep one source of truth for what is next.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="features" aria-labelledby="feat-h">
+    <div class="wrap">
+      <span class="kicker reveal">Features</span><h2 id="feat-h" class="reveal">Small details, done properly.</h2>
+      <div class="bento">
+        <article class="card c1 reveal" style="--d:0%"><h3>Timeline that stays honest</h3><p>Bars grow from real dates, so the plan on screen is the plan in the list. <span class="tag">Illustrative</span></p><div class="viz"><div class="gantt" aria-hidden="true"><i style="--o:0%;--w:46%"></i><i style="--o:18%;--w:58%"></i><i style="--o:40%;--w:34%"></i><i style="--o:12%;--w:40%"></i></div></div></article>
+        <article class="card c2 reveal" style="--d:8%"><h3>Keyboard first</h3><p>Press <span class="kbd" id="kbd-hint2">⌘K</span> to jump anywhere or run any action.</p><div class="viz" style="align-items:center"><button class="btn ghost" type="button" data-open-pal>Open the palette</button></div></article>
+        <article class="card c3 reveal" style="--d:0%"><h3>Workload at a glance</h3><p>See who is stretched before it becomes a problem. <span class="tag">Illustrative</span></p><div class="viz bars" aria-hidden="true"><i style="--h:40%"></i><i style="--h:72%"></i><i style="--h:55%"></i><i style="--h:90%"></i><i style="--h:35%"></i></div></article>
+        <article class="card c4 reveal" style="--d:8%"><h3>Automations you can see</h3><p>Toggle a rule on and it reads like a sentence.</p><div class="viz chips" role="group" aria-label="Automations (demo)"><button class="chip" type="button" aria-pressed="true"><i></i>Assign on move</button><button class="chip" type="button" aria-pressed="false"><i></i>Nudge when late</button><button class="chip" type="button" aria-pressed="false"><i></i>Archive when done</button></div></article>
+        <article class="card c5 reveal" style="--d:16%"><h3>Works where you do</h3><p>Integrations are planned, not shipped. <span class="tag">Placeholder</span></p><div class="viz chips" aria-hidden="true"><span class="chip">Calendar</span><span class="chip">Chat</span><span class="chip">Git</span><span class="chip">Docs</span></div></article>
+        <article class="card c6 reveal" style="--d:0%"><h3>Built to be tried, not trusted blindly</h3><p>Everything on this page is a placeholder for a design-engineering test: no customers, no ratings, no claims. Swap in real facts before using any of it.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing" aria-labelledby="price-h" style="background:#eef2ec">
+    <div class="wrap">
+      <span class="kicker reveal">Pricing</span><h2 id="price-h" class="reveal">Start small, grow when it helps.</h2>
+      <p class="sub reveal"><span class="tag">Placeholder pricing</span> Numbers are illustrative.</p>
+      <div class="switch reveal"><span id="lbl-m">Monthly</span><button type="button" role="switch" id="billing" aria-checked="false" aria-labelledby="lbl-y" aria-describedby="save"></button><span id="lbl-y">Yearly</span><span class="save" id="save">save about 17%</span></div>
+      <div class="plans">
+        <article class="plan reveal"><h3>Starter</h3><p class="price"><span data-price="0">$0</span> <small>/ seat / mo</small></p><ul><li>Up to 3 projects</li><li>Board and list</li><li>Community help</li></ul><a class="btn ghost" href="#top">Choose Starter</a></article>
+        <article class="plan pop reveal" style="--d:8%"><h3>Team</h3><p class="price"><span data-price="12" data-yearly="10">$12</span> <small>/ seat / mo</small></p><ul><li>Unlimited projects</li><li>Timeline and automations</li><li>Command palette</li></ul><a class="btn" href="#top">Choose Team</a></article>
+        <article class="plan reveal" style="--d:16%"><h3>Business</h3><p class="price"><span data-price="24" data-yearly="20">$24</span> <small>/ seat / mo</small></p><ul><li>Everything in Team</li><li>Admin controls</li><li>Priority support</li></ul><a class="btn ghost" href="#top">Choose Business</a></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <span class="kicker reveal">FAQ</span><h2 id="faq-h" class="reveal">Questions, answered plainly.</h2>
+      <div class="faq reveal">
+        <details open><summary>Is Plotline a real product?</summary><p>No. It is a fictional product used to test layout, interaction and motion. Nothing here collects data or takes payment.</p></details>
+        <details><summary>Can I move work between views?</summary><p>Yes, in this demo. Switch tabs above and the same tasks re-arrange as a board, a list or a timeline.</p></details>
+        <details><summary>Does it respect reduced motion?</summary><p>Yes. With reduced motion on, scroll-driven animation, the morph and the palette entrance are all switched off and the page is fully readable.</p></details>
+        <details><summary>What if my browser lacks scroll-driven animation?</summary><p>Content simply appears without the scroll effect. Nothing is hidden waiting for an animation that never runs.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <div class="final reveal"><h2>Plan it once. See it every way.</h2><p>This closing band is a placeholder call to action for the test page.</p><a class="btn big" href="#top">Start free</a></div>
+</main>
+<footer><span>© Plotline — fictional product for a design-engineering test.</span><span><a href="#top">Back to top ↑</a></span></footer>
+
+<dialog id="palette" aria-label="Command palette">
+  <div class="pal">
+    <input id="pal-q" type="text" role="combobox" aria-expanded="true" aria-controls="pal-list" aria-autocomplete="list" aria-label="Type a command or search" placeholder="Type a command or search…" autocomplete="off" spellcheck="false">
+    <ul id="pal-list" role="listbox" aria-label="Commands"></ul>
+    <p class="empty" id="pal-empty" hidden>No matching commands.</p>
+    <div class="foot"><span><span class="kbd">↑</span> <span class="kbd">↓</span> navigate</span><span><span class="kbd">↵</span> run</span><span><span class="kbd">Esc</span> close</span></div>
+  </div>
+</dialog>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+  $('#kbd-hint').textContent = $('#kbd-hint2').textContent = mac ? '⌘K' : 'Ctrl K';
+  window.__plotline = { reduced: reduce, supportsViewTimeline: CSS.supports('animation-timeline: view()'), supportsVT: !!document.startViewTransition, view: 'board', billing: 'monthly' };
+
+  const scrollTo = (sel) => { const t = $(sel); if (!t) return; t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); };
+  $$('[data-go]').forEach((b) => b.addEventListener('click', () => { scrollTo(b.dataset.go); $('[role=tab][aria-selected=true]').focus({ preventScroll: true }); }));
+
+  // ---- demo views: one DOM, three layouts; tasks morph through the View Transitions API ----
+  const tasks = $('#tasks'), panel = $('#panel'), tabs = $$('[role=tab]');
+  const setView = (v, focus) => {
+    const apply = () => {
+      tasks.dataset.view = v; window.__plotline.view = v;
+      tabs.forEach((t) => { const on = t.dataset.view === v; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; if (on) panel.setAttribute('aria-labelledby', t.id); });
+    };
+    if (tasks.dataset.view === v) return;
+    (document.startViewTransition && !reduce) ? document.startViewTransition(apply) : apply();
+    if (focus) $(`#tab-${v}`).focus();
+  };
+  tabs.forEach((t) => t.addEventListener('click', () => setView(t.dataset.view)));
+  $('#demo-tabs').addEventListener('keydown', (e) => {
+    const i = tabs.indexOf(document.activeElement); if (i < 0) return;
+    const n = { ArrowRight: (i + 1) % 3, ArrowLeft: (i + 2) % 3, Home: 0, End: 2 }[e.key]; if (n === undefined) return;
+    e.preventDefault(); setView(tabs[n].dataset.view, true);
+  });
+
+  // ---- bento: pointer spotlight + toggle chips ----
+  $$('.card').forEach((c) => c.addEventListener('pointermove', (e) => { const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); }));
+  $$('.chip[aria-pressed]').forEach((c) => c.addEventListener('click', () => c.setAttribute('aria-pressed', c.getAttribute('aria-pressed') !== 'true')));
+
+  // ---- pricing toggle with animated numbers ----
+  const sw = $('#billing'), prices = $$('[data-price]');
+  const tween = (el, to) => {
+    const from = parseInt(el.textContent.replace(/\D/g, ''), 10) || 0; if (reduce || from === to) { el.textContent = '$' + to; return; }
+    const t0 = performance.now(), d = 420; const step = (t) => { const k = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - k, 3); el.textContent = '$' + Math.round(from + (to - from) * e); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step);
+  };
+  const setBilling = (yearly) => {
+    sw.setAttribute('aria-checked', yearly); window.__plotline.billing = yearly ? 'yearly' : 'monthly';
+    prices.forEach((p) => tween(p, +(yearly && p.dataset.yearly ? p.dataset.yearly : p.dataset.price)));
+  };
+  sw.addEventListener('click', () => setBilling(sw.getAttribute('aria-checked') !== 'true'));
+
+  // ---- command palette ----
+  const dlg = $('#palette'), q = $('#pal-q'), list = $('#pal-list'), empty = $('#pal-empty');
+  const CMDS = [
+    ['Go to How it works', 'jump', () => scrollTo('#how')], ['Go to Features', 'jump', () => scrollTo('#features')], ['Go to Pricing', 'jump', () => scrollTo('#pricing')], ['Go to FAQ', 'jump', () => scrollTo('#faq')],
+    ['Switch demo to Board', 'view', () => { scrollTo('#demo'); setView('board'); }], ['Switch demo to List', 'view', () => { scrollTo('#demo'); setView('list'); }], ['Switch demo to Timeline', 'view', () => { scrollTo('#demo'); setView('timeline'); }],
+    ['Set billing to Yearly', 'pricing', () => { setBilling(true); scrollTo('#pricing'); }], ['Set billing to Monthly', 'pricing', () => { setBilling(false); scrollTo('#pricing'); }],
+  ];
+  let shown = [], sel = 0, opener = null;
+  const render = () => {
+    const t = q.value.trim().toLowerCase();
+    shown = CMDS.filter((c) => !t || c[0].toLowerCase().includes(t) || c[1].includes(t)); sel = Math.min(sel, Math.max(0, shown.length - 1));
+    list.innerHTML = shown.map((c, i) => `<li role="option" id="o${i}" aria-selected="${i === sel}" data-i="${i}">${c[0]}<small>${c[1]}</small></li>`).join('');
+    empty.hidden = shown.length > 0; q.setAttribute('aria-activedescendant', shown.length ? `o${sel}` : '');
+    $(`#o${sel}`)?.scrollIntoView({ block: 'nearest' });
+  };
+  const open = () => { if (dlg.open) return; opener = document.activeElement; q.value = ''; sel = 0; render(); dlg.showModal(); q.focus(); };
+  const run = (i) => { const c = shown[i]; if (!c) return; dlg.close(); setTimeout(c[2], 30); };
+  dlg.addEventListener('close', () => { opener && opener.focus && opener.focus(); });
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  q.addEventListener('input', () => { sel = 0; render(); });
+  q.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown') { e.preventDefault(); sel = (sel + 1) % Math.max(1, shown.length); render(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); sel = (sel - 1 + shown.length) % Math.max(1, shown.length); render(); }
+    else if (e.key === 'Enter') { e.preventDefault(); run(sel); }
+  });
+  list.addEventListener('click', (e) => { const li = e.target.closest('li'); if (li) run(+li.dataset.i); });
+  list.addEventListener('pointermove', (e) => { const li = e.target.closest('li'); if (li && +li.dataset.i !== sel) { sel = +li.dataset.i; $$('li', list).forEach((x, k) => x.setAttribute('aria-selected', k === sel)); q.setAttribute('aria-activedescendant', `o${sel}`); } });
+  addEventListener('keydown', (e) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); dlg.open ? dlg.close() : open(); } });
+  $('#open-pal').addEventListener('click', open); $$('[data-open-pal]').forEach((b) => b.addEventListener('click', open));
+})();
+</script>
+</body>
+</html>

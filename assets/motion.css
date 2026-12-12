@@ -1,0 +1,24 @@
+/* Motion utilities. Pairs with tokens.css. Transform/opacity only. */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal { opacity: 0; transform: translateY(16px); transition: opacity var(--dur-slow, 320ms) var(--ease-out, ease-out), transform var(--dur-slow, 320ms) var(--ease-out, ease-out); }
+  .reveal.is-in { opacity: 1; transform: none; }
+  .press { transition: transform var(--dur-fast, 160ms) var(--ease-out, ease-out); }
+  .press:active { transform: scale(0.97); }
+  .hover-lift { transition: transform var(--dur-base, 220ms) var(--ease-out, ease-out), box-shadow var(--dur-base, 220ms) var(--ease-out, ease-out); }
+  @media (hover: hover) and (pointer: fine) { .hover-lift:hover { transform: translateY(-2px); } }
+  .popover-enter { transform-origin: var(--origin, top center); animation: pop var(--dur-fast, 160ms) var(--ease-out, ease-out); }
+  @keyframes pop { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: none; } }
+}
+/* Skeleton (shimmer is decorative; static under reduce) */
+.skeleton { background: var(--bg-subtle, #eee); border-radius: var(--radius-sm, 4px); min-height: 1em; }
+@media (prefers-reduced-motion: no-preference) {
+  .skeleton { background: linear-gradient(90deg, var(--bg-subtle, #eee) 25%, var(--border, #ddd) 50%, var(--bg-subtle, #eee) 75%); background-size: 200% 100%; animation: sk 1.4s linear infinite; }
+  @keyframes sk { to { background-position: -200% 0; } }
+}
+/* Height auto-reveal without animating height */
+.collapse { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--dur-base, 220ms) var(--ease-out, ease-out); }
+.collapse[data-open="true"] { grid-template-rows: 1fr; }
+.collapse > * { overflow: hidden; }
+/* Reveals must be visible without JS and under reduced motion */
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } }
+html:not(.js) .reveal { opacity: 1; transform: none; }

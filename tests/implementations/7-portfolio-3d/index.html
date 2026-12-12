@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ines Duarte — Motion design (3D hero test)</title>
+<meta name="description" content="Portfolio of a motion designer. Test implementation with placeholder projects.">
+<meta property="og:title" content="Ines Duarte — Motion design">
+<link rel="icon" href="data:,">
+<style>
+  :root { --ink:#0d0d0f; --paper:#f2efe9; --muted:#5a5852; --accent:#ff4f1f; --ease-out: cubic-bezier(.23,1,.32,1); --pad: clamp(1.25rem, 4vw, 4rem); }
+  *,*::before,*::after { box-sizing:border-box; }
+  html { scroll-padding-top: 4rem; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:1rem/1.55 "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  :focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+  .skip { position:absolute; left:-999px; } .skip:focus { left:1rem; top:1rem; background:var(--paper); padding:.5rem .75rem; z-index:99; }
+  header.top { position:fixed; inset:0 0 auto 0; display:flex; justify-content:space-between; padding:1rem var(--pad); color:#f2efe9; background:rgb(13 13 15 / .94); z-index:10; font-size:1rem; letter-spacing:.03em; }
+  header.top a { color:inherit; text-decoration:none; display:inline-flex; align-items:center; min-height:2.75rem; padding:0 .5rem; } header.top nav { display:flex; gap:.5rem; margin-right:-.5rem; } header.top > a { margin-left:-.5rem; }
+  .hero { min-height:100svh; display:grid; align-content:end; padding:6rem var(--pad) 3rem; background:var(--ink); color:var(--paper); }
+  .hero h1 { font-size:clamp(3rem, 1rem + 8.4vw, 9rem); line-height:.92; letter-spacing:-.04em; margin:0; font-weight:700; text-transform:uppercase; }
+  .hero h1 .line { display:block; overflow:hidden; } .hero h1 .word { display:inline-block; }
+  .hero .copy p { max-width:36rem; color:#cfcac0; margin:2rem 0 0; font-size:1.125rem; }
+  .hero { position:relative; isolation:isolate; overflow:hidden; }
+  .hero > h1, .hero > p { position:relative; z-index:1; }
+  .hero .copy { position:relative; z-index:1; max-width:46rem; }
+  .stage3d { position:absolute; top:5.25rem; right:var(--pad); bottom:3rem; width:min(42%, 40rem); z-index:0; pointer-events:none; }
+  .stage3d .poster { position:absolute; inset:0 0 1.75rem 0; background:url('3d/poster.png') center / contain no-repeat; }
+  .stage3d canvas { position:absolute; inset:0 0 1.75rem 0; width:100%; height:calc(100% - 1.75rem); display:block; opacity:0; transition:opacity .6s var(--ease-out); }
+  .stage3d[data-state="ready"] canvas { opacity:1; }
+  .stage3d[data-state="ready"] .poster { opacity:0; transition:opacity .6s var(--ease-out); }
+  @media (prefers-reduced-motion: reduce) { .stage3d canvas, .stage3d .poster { transition:none; } }
+  .hero .stage3d .cap { position:absolute; left:0; right:0; bottom:.25rem; margin:0; text-align:center; white-space:nowrap; font:500 clamp(.75rem, .65rem + .4vw, .8125rem)/1.4 ui-monospace, Menlo, monospace; color:#b3b0a8; letter-spacing:.02em; }
+  .textlink { display:inline-flex; align-items:center; min-height:2.75rem; padding:0 .5rem; color:var(--paper); text-underline-offset:.25em; }
+  .cta { display:flex; gap:.75rem; flex-wrap:wrap; margin-top:2rem; }
+  .btn { display:inline-flex; align-items:center; min-height:3rem; padding:0 1.5rem; border-radius:4px; font-weight:600; text-decoration:none; background:var(--accent); color:#0d0d0f; transition:transform 160ms var(--ease-out), background-color 160ms var(--ease-out); }
+  .btn:hover { background:#ff6a3f; } .btn:active { transform:scale(.97); } .btn.ghost { background:transparent; color:var(--paper); box-shadow:inset 0 0 0 1px #9a9892; } .btn.ghost:hover { background:#1d1d21; }
+  @media (max-width: 48rem) {
+    .hero { align-content:start; padding-top:4.25rem; }
+    .stage3d { position:relative; inset:auto; width:calc(100% + 2 * var(--pad)); margin:0 calc(-1 * var(--pad)); height:max(32svh, 15rem); order:-1; }
+    .hero { padding-bottom:1.5rem; } .hero .copy p { margin-top:1rem; } .cta { margin-top:1.25rem; } .btn { min-height:2.75rem; padding:0 1.1rem; }
+    .hero { display:flex; flex-direction:column; gap:1rem; }
+    .hero h1 { font-size:clamp(2.75rem, 2rem + 8vw, 4rem); }
+  }
+  .pin-wrap { height:200svh; }
+  .pin { height:100svh; background:var(--paper); display:grid; place-items:center; position:sticky; top:0; overflow:hidden; }
+  @media (prefers-reduced-motion: reduce) { .pin-wrap { height:auto; } .pin { position:static; height:auto; min-height:60svh; padding:5rem 0; } }
+  .pin .stage { width:min(90vw, 72rem); display:grid; grid-template-columns:1.2fr 1fr; gap:var(--pad); align-items:center; }
+  .pin .figure { display:grid; gap:1rem; justify-items:start; }
+  .pin h2 { font-size:clamp(2rem, 1rem + 4.2vw, 4.25rem); margin:0; letter-spacing:-.03em; line-height:1.02; }
+  .pin .count { font:700 clamp(4rem, 2rem + 14vw, 14rem)/1 "Helvetica Neue", Arial; color:#c93208; font-variant-numeric:tabular-nums; }
+  .pin .caption { color:#4a4842; max-width:26rem; font-size:1rem; margin:0; }
+  .tag { display:inline-block; font:600 .75rem/1 ui-monospace, Menlo, monospace; letter-spacing:.06em; text-transform:uppercase; padding:.4rem .5rem; border:1px dashed currentColor; border-radius:3px; }
+  .works { padding:6rem var(--pad); display:grid; gap:4rem; }
+  .work { display:grid; grid-template-columns:repeat(12, 1fr); gap:1.5rem; align-items:start; border-top:1px solid var(--ink); padding-top:1.5rem; }
+  .work .thumb { grid-column:1 / span 8; position:relative; } .work .meta { grid-column:9 / span 4; }
+  .work:nth-child(even) .thumb { grid-column:5 / span 8; order:2; } .work:nth-child(even) .meta { grid-column:1 / span 4; order:1; }
+  .thumb .tag { position:absolute; top:.75rem; left:.75rem; color:#fff; background:rgb(0 0 0 / .35); }
+  .thumb { aspect-ratio:16/10; border-radius:4px; background:linear-gradient(135deg, var(--c1), var(--c2)); display:grid; place-items:center; color:#fff; font-weight:700; font-size:clamp(1.25rem, 1rem + 2vw, 2.5rem); }
+  .meta h3 { margin:0 0 .5rem; font-size:clamp(1.5rem, 1.1rem + 1.2vw, 2.25rem); line-height:1.1; letter-spacing:-.02em; } .meta p { margin:0; color:#4a4842; font-size:1rem; }
+  .label { font:600 .8125rem/1 ui-monospace, Menlo, monospace; letter-spacing:.08em; text-transform:uppercase; color:#4a4842; margin:0 0 1.5rem; }
+  .reveal { opacity:1; transform:none; }
+  footer { background:var(--ink); color:var(--paper); padding:6rem var(--pad) 2rem; }
+  footer .label { color:#b3b0a8; }
+  footer h2 { font-size:clamp(2.25rem, 1rem + 6vw, 6rem); line-height:.95; letter-spacing:-.04em; margin:0 0 2rem; max-width:14ch; }
+  footer .cta { margin-top:0; }
+  footer .base { display:flex; flex-wrap:wrap; gap:1rem 2rem; justify-content:space-between; margin-top:5rem; padding-top:1.5rem; border-top:1px solid #3a3a3f; color:#b3b0a8; font-size:.9375rem; }
+  footer .base a { color:inherit; }
+  @media (max-width: 48rem) { .pin .stage { grid-template-columns:1fr; gap:2rem; } .work, .work:nth-child(n) { grid-template-columns:1fr; } .work .thumb, .work .meta, .work:nth-child(n) .thumb, .work:nth-child(n) .meta { grid-column:1; order:0; } .pin-wrap { height:auto; } .pin { position:relative; height:auto; padding:5rem var(--pad); } }
+</style>
+</head>
+<body>
+<a class="skip" href="#work">Skip to work</a>
+<header class="top"><a href="#top">Ines Duarte</a><nav aria-label="Primary"><a href="#work">Work</a> &nbsp; <a href="#contact">Contact</a></nav></header>
+<main id="top">
+  <section class="hero" aria-labelledby="h1">
+    <div class="stage3d" id="stage3d" data-state="poster" aria-hidden="true"><div class="poster"></div><canvas id="c3d"></canvas><p class="cap">ease-in-out · cubic-bezier(.77, 0, .175, 1)</p></div>
+    <div class="copy"><h1 id="h1"><span class="line"><span class="word">Motion</span></span> <span class="line"><span class="word">that</span> <span class="word">has</span> <span class="word">weight</span></span></h1>
+    <p>Ines Duarte designs title sequences, product films and interface motion for studios. Based in Lisbon.</p>
+    <div class="cta"><a class="btn" href="#work">See selected work</a><a class="btn ghost" href="#contact">Get in touch</a></div></div>
+  </section>
+
+  <div class="pin-wrap" id="pinwrap"><section class="pin" id="pin" aria-label="By the numbers">
+    <div class="stage">
+      <h2>Frames that earn their seconds.</h2>
+      <div class="figure"><div class="count" id="count" aria-label="120 projects">120</div>
+      <p class="caption"><span class="tag">Placeholder</span> Projects delivered. Replace with the real figure.</p></div>
+    </div>
+  </section></div>
+
+  <section class="works" id="work" aria-label="Selected work"><p class="label">01 — Selected work</p>
+    <article class="work reveal"><div class="thumb" style="--c1:#ff4f1f;--c2:#7a1d00" role="img" aria-label="Placeholder artwork for project one"><span class="tag" aria-hidden="true">Placeholder</span>Project one</div><div class="meta"><h3>Northlight — title sequence</h3><p>Placeholder description. 2024.</p></div></article>
+    <article class="work reveal"><div class="thumb" style="--c1:#1b3a5b;--c2:#0b1522" role="img" aria-label="Placeholder artwork for project two"><span class="tag" aria-hidden="true">Placeholder</span>Project two</div><div class="meta"><h3>Fieldnotes — product film</h3><p>Placeholder description. 2024.</p></div></article>
+    <article class="work reveal"><div class="thumb" style="--c1:#3b2f5c;--c2:#14102a" role="img" aria-label="Placeholder artwork for project three"><span class="tag" aria-hidden="true">Placeholder</span>Project three</div><div class="meta"><h3>Loom — interface motion</h3><p>Placeholder description. 2023.</p></div></article>
+  </section>
+</main>
+<footer id="contact"><p class="label">02 — Contact</p><h2>Have a project in mind?</h2><div class="cta"><a class="btn" href="mailto:hello@example.com">Email Ines</a><a class="textlink" href="#top">Back to top ↑</a></div>
+  <div class="base"><span>Lisbon · Available for commissions <span class="tag">Placeholder: confirm availability</span></span><span>hello@example.com (placeholder)</span></div></footer>
+
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js"}}</script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script>
+  // One engine (GSAP). Reduced-motion handled with gsap.matchMedia: content is final-state by default.
+  document.documentElement.classList.add('js');
+  gsap.registerPlugin(ScrollTrigger);
+  const mm = gsap.matchMedia();
+  mm.add({ reduce: '(prefers-reduced-motion: reduce)', ok: '(prefers-reduced-motion: no-preference)', desktop: '(min-width: 49rem)' }, (ctx) => {
+    const { reduce, desktop } = ctx.conditions;
+    if (reduce) return;                                   // static, fully readable page
+    gsap.from('.hero .word', { yPercent: 110, duration: 1, ease: 'power4.out', stagger: .08, delay: .1 });
+    gsap.from('.hero .copy p', { opacity: 0, y: 16, duration: .8, ease: 'power3.out', delay: .7 });
+    gsap.utils.toArray('.reveal').forEach((el) => gsap.from(el, { opacity: 0, y: 40, duration: .9, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 85%', once: true } }));
+    const n = { v: 0 }, out = document.getElementById('count');
+    const tl = gsap.timeline({ scrollTrigger: { trigger: '#pinwrap', start: desktop ? 'top top' : 'top 80%', end: desktop ? 'bottom bottom' : 'bottom 60%', scrub: true } }); // CSS sticky holds the stage: no JS pin, so no layout shift
+    tl.to(n, { v: 120, ease: 'none', onUpdate: () => { out.textContent = Math.round(n.v); } }, 0);
+    if (desktop) tl.from('#pin h2', { y: 30 }, 0);
+  });
+</script>
+<script>
+  // Lazy 3D: after load + idle; poster remains if WebGL2 is missing, data saver is on, or the context is lost.
+  (function () {
+    const stage = document.getElementById('stage3d'), canvas = document.getElementById('c3d');
+    window.__scene3d = { state: 'poster', frames: 0, reason: '' };
+    const set = (state, reason) => { stage.dataset.state = state; window.__scene3d.state = state; window.__scene3d.reason = reason || ''; };
+    const conn = navigator.connection;
+    const probe = document.createElement('canvas');
+    if (conn && conn.saveData) return set('poster', 'save-data');
+    if (!probe.getContext('webgl2')) return set('poster', 'no-webgl2');
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const go = () => import('./3d/hero-scene.js').then((m) => {
+      m.mount(canvas, { reduced, onFrame: (n) => { window.__scene3d.frames = n; }, onLost: () => set('lost', 'context-lost') });
+      set('ready', reduced ? 'static-frame' : 'animated');
+    }).catch((e) => set('poster', 'load-failed: ' + e.message));
+    addEventListener('load', () => ('requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 1500 }) : setTimeout(go, 200)));
+  })();
+</script>
+</body>
+</html>

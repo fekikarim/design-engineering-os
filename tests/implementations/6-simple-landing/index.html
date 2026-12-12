@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Loaf — Neighbourhood bakery (test implementation)</title>
+<meta name="description" content="Bread, pastries and coffee baked every morning. Test implementation with placeholder details.">
+<meta property="og:title" content="Daily Loaf — Neighbourhood bakery">
+<link rel="icon" href="data:,">
+<style>
+  /* Persuade, but quiet: one serif, one crust colour, a morning timeline that scrolls with the day. Native CSS only; JS adds the menu filter and the open-now note. */
+  :root { --paper:#fbf7f0; --paper-2:#f3ead9; --ink:#2a1d14; --muted:#5e4a3b; --crust:#8a4b1f; --crust-d:#6d3a16; --line:#e4d8c6; --ease:cubic-bezier(.23,1,.32,1); }
+  *,*::before,*::after { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:1.125rem/1.65 Georgia, "Times New Roman", serif; }
+  :focus-visible { outline:3px solid var(--crust); outline-offset:3px; }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  .wrap { max-width:62rem; margin:0 auto; padding:0 1.25rem; } .narrow { max-width:40rem; }
+  header.top { position:sticky; top:0; z-index:5; background:rgb(251 247 240 / .92); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); } header.top .wrap { display:flex; justify-content:space-between; align-items:center; gap:1rem; min-height:3.5rem; } header.top a { color:var(--ink); text-decoration:none; font:600 1rem system-ui, sans-serif; display:inline-flex; align-items:center; min-height:2.75rem; } header.top nav { display:flex; gap:1.5rem; } header.top a:hover { color:var(--crust); } .brand { font:700 1.25rem Georgia, serif; }
+  .progress { position:absolute; left:0; right:0; bottom:-1px; height:2px; background:var(--crust); transform:scaleX(0); transform-origin:0 50%; }
+  .hero { padding:clamp(2.5rem,8vw,6rem) 0 clamp(2rem,6vw,4rem); display:grid; grid-template-columns:1.15fr .85fr; gap:3rem; align-items:center; }
+  h1 { font-size:clamp(2.75rem, 1.2rem + 7vw, 6rem); line-height:.95; letter-spacing:-.03em; margin:0 0 1rem; } .lede { font-size:1.375rem; color:var(--muted); margin:0 0 2rem; max-width:30rem; }
+  .btn { display:inline-flex; align-items:center; min-height:3rem; padding:0 1.5rem; background:var(--crust); color:#fff; text-decoration:none; font:600 1rem system-ui, sans-serif; border-radius:6px; transition:background-color 160ms var(--ease), transform 160ms var(--ease); border:0; cursor:pointer; } .btn:hover { background:var(--crust-d); } .btn:active { transform:scale(.97); } .btn.o { background:transparent; color:var(--crust-d); border:1.5px solid var(--crust); margin-left:.5rem; } .btn.o:hover { background:var(--paper-2); }
+  .open { display:inline-flex; align-items:center; gap:.5rem; font:600 .9375rem system-ui, sans-serif; margin-top:1.25rem; color:var(--muted); } .open i { width:.6rem; height:.6rem; border-radius:50%; background:#8d8478; } .open[data-open="true"] i { background:#1d7a3a; } .open[data-open="false"] i { background:#8a4b1f; }
+  .loaf { aspect-ratio:1; border-radius:50% 50% 46% 46% / 62% 62% 38% 38%; background:radial-gradient(60% 40% at 35% 28%, #e9b77a, transparent 70%), linear-gradient(160deg,#c47a36,#7a4017); position:relative; box-shadow:inset -18px -24px 40px rgb(0 0 0 / .18), 0 30px 40px -30px rgb(42 29 20 / .5); max-width:22rem; justify-self:center; width:100%; } .loaf::before,.loaf::after { content:""; position:absolute; top:22%; width:46%; height:10%; border-radius:99px; background:rgb(251 247 240 / .55); transform:rotate(-18deg); left:26%; } .loaf::after { top:42%; transform:rotate(-14deg); } .loaf span { position:absolute; left:50%; top:1rem; transform:translateX(-50%); }
+  .tag { display:inline-block; font:600 .75rem/1 ui-monospace, monospace; letter-spacing:.04em; text-transform:uppercase; padding:.3rem .4rem; border:1px dashed currentColor; border-radius:3px; color:var(--muted); }
+  /* timeline: a tall track with a sticky clock; the scene text changes as the page scrolls (native view timelines, no JS) */
+  .day { background:var(--ink); color:var(--paper); }
+  .day h2 { font-size:clamp(2rem,1.2rem + 4vw,4rem); margin:0; padding:4rem 0 1rem; letter-spacing:-.02em; line-height:1; }
+  .scenes { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:3rem; padding-bottom:4rem; }
+  .clock { position:sticky; top:5rem; align-self:start; font:700 clamp(3.5rem,2rem + 8vw,8rem)/1 Georgia, serif; font-variant-numeric:tabular-nums; letter-spacing:-.04em; color:#f0c58f; } .clock small { display:block; font:600 .875rem system-ui, sans-serif; letter-spacing:.08em; text-transform:uppercase; color:#cdbfae; }
+  .scene { min-height:52svh; padding:1.5rem 0; border-top:1px solid #4a3a2e; display:flex; flex-direction:column; justify-content:center; } .scene time { font:600 .875rem system-ui, sans-serif; letter-spacing:.08em; text-transform:uppercase; color:#f0c58f; } .scene h3 { font-size:1.75rem; margin:.25rem 0 .5rem; letter-spacing:-.01em; } .scene p { margin:0; color:#d9ccbb; max-width:30rem; }
+  /* menu */
+  .menu { padding:5rem 0; } .menu h2 { font-size:2rem; margin:0 0 .5rem; letter-spacing:-.01em; } .filters { display:flex; gap:.5rem; flex-wrap:wrap; margin:1.25rem 0 1.5rem; } .filters button { font:600 1rem system-ui, sans-serif; min-height:2.75rem; padding:0 1.1rem; border:1.5px solid var(--crust); background:transparent; color:var(--crust-d); border-radius:99px; cursor:pointer; transition:background-color 160ms var(--ease), color 160ms var(--ease); } .filters button:hover { background:var(--paper-2); } .filters button[aria-pressed="true"] { background:var(--crust-d); color:#fff; }
+  .items { list-style:none; padding:0; margin:0; } .items li { display:grid; grid-template-columns:1fr auto; gap:.15rem 1rem; padding:.9rem 0; border-bottom:1px solid var(--line); font-variant-numeric:tabular-nums; } .items li[hidden] { display:none; } .items b { font-weight:700; } .items small { grid-column:1; color:var(--muted); font-size:1rem; } .items .p { grid-row:1; grid-column:2; font-weight:700; }
+  .visit { padding:0 0 5rem; } .visit h2 { font-size:2rem; margin:0 0 .75rem; } dl { display:grid; grid-template-columns:auto 1fr; gap:.4rem 1.5rem; margin:0; } dt { font-weight:700; }
+  .hours { width:100%; max-width:26rem; border-collapse:collapse; margin-top:1rem; } .hours td { padding:.35rem 0; border-bottom:1px solid var(--line); } .hours td:last-child { text-align:right; } .hours tr[data-today="true"] { font-weight:700; color:var(--crust-d); }
+  footer { max-width:62rem; margin:0 auto; padding:2rem 1.25rem 3rem; color:var(--muted); font-size:1rem; }
+  @supports (animation-timeline: scroll()) { @media (prefers-reduced-motion: no-preference) {
+    .progress { animation:grow linear both; animation-timeline:scroll(root block); }
+    .scene { animation:scene linear both; animation-timeline:view(); animation-range:entry 10% entry 60%; }
+    .loaf { animation:rise linear both; animation-timeline:view(); animation-range:entry 0% cover 35%; }
+  } }
+  @keyframes grow { to { transform:scaleX(1); } } @keyframes scene { from { transform:translateY(24px); } } @keyframes rise { from { transform:translateY(24px) rotate(-3deg); } }
+  @supports not (animation-timeline: scroll()) { .progress { display:none; } }
+  @media (max-width:50rem) { .hero { grid-template-columns:1fr; } .loaf { max-width:14rem; order:-1; justify-self:start; } .scenes { grid-template-columns:1fr; gap:0; } .clock { position:static; padding-bottom:1rem; } .scene { min-height:auto; } header.top nav a:not(:last-child) { display:none; } .btn.o { margin:.5rem 0 0; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } .progress { display:none; } * { transition-duration:1ms !important; } .clock { position:static; } }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="#">Daily Loaf</a><nav aria-label="Primary"><a href="#morning">Our morning</a><a href="#menu">Menu</a><a href="#visit">Visit</a></nav></div><span class="progress" aria-hidden="true"></span></header>
+<main>
+  <div class="wrap hero">
+    <div>
+      <h1>Daily Loaf</h1>
+      <p class="lede">Bread, pastries and coffee, baked fresh every morning on Alder Street.</p>
+      <a class="btn" href="#visit">Find us</a><a class="btn o" href="#menu">See this week's bake</a>
+      <p class="open" id="open" data-open="unknown"><i aria-hidden="true"></i><span id="open-t">Opening hours to be supplied</span></p>
+    </div>
+    <div class="loaf" role="img" aria-label="Illustration of a sourdough loaf"></div>
+  </div>
+
+  <section class="day" id="morning" aria-labelledby="day-h"><div class="wrap">
+    <h2 id="day-h">A morning at the bakery</h2>
+    <p style="margin:0;color:#d9ccbb"><span class="tag" style="color:#cdbfae">Placeholder times</span></p>
+    <div class="scenes">
+      <div class="clock" aria-hidden="true"><small>Starting at</small>4:30</div>
+      <div>
+        <article class="scene"><time>4:30</time><h3>The ovens come on</h3><p>The dough rested overnight. The first loaves go in while the street is still dark.</p></article>
+        <article class="scene"><time>6:00</time><h3>Pastries and buns</h3><p>Butter croissants, cardamom buns and whatever the baker felt like making.</p></article>
+        <article class="scene"><time>7:30</time><h3>Doors open</h3><p>Coffee on, bread cooling on the racks. The first of the day is still warm.</p></article>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="menu wrap narrow" id="menu" aria-labelledby="menu-h">
+    <h2 id="menu-h">This week</h2><p style="margin:0;color:var(--muted)"><span class="tag">Placeholder prices</span></p>
+    <div class="filters" id="filters" role="group" aria-label="Filter the menu"><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="bread" aria-pressed="false">Bread</button><button type="button" data-f="pastry" aria-pressed="false">Pastries</button></div>
+    <ul class="items" id="items">
+      <li data-c="bread"><b>Country sourdough</b><span class="p">$7.00</span><small>Long-fermented white loaf</small></li>
+      <li data-c="pastry"><b>Butter croissant</b><span class="p">$3.75</span><small>Laminated, baked each morning</small></li>
+      <li data-c="bread"><b>Seeded rye</b><span class="p">$8.00</span><small>Dense, with toasted seeds</small></li>
+      <li data-c="pastry"><b>Cardamom bun</b><span class="p">$4.25</span><small>Twisted and glazed</small></li>
+    </ul><p class="sr" role="status" id="count"></p>
+  </section>
+
+  <section class="visit wrap narrow" id="visit" aria-labelledby="visit-h"><h2 id="visit-h">Visit</h2>
+    <dl><dt>Address</dt><dd>[Street address to be supplied]</dd><dt>Hours</dt><dd>[Opening hours to be supplied]</dd><dt>Phone</dt><dd>[Phone to be supplied]</dd></dl>
+    <table class="hours" aria-label="Opening hours (placeholder)"><tbody id="hours"></tbody></table>
+  </section>
+</main>
+<footer>Prices and details are placeholders for this test page.</footer>
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+  window.__loaf = { filter: 'all', open: null };
+  /* menu filter */
+  $('#filters').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const f = b.dataset.f; __loaf.filter = f; $$('#filters button').forEach((x) => x.setAttribute('aria-pressed', x === b));
+    let n = 0; $$('#items li').forEach((li) => { const s = f === 'all' || li.dataset.c === f; li.hidden = !s; if (s) n++; }); $('#count').textContent = n + ' items shown'; });
+  /* "open now" from placeholder weekly hours (Tue-Sun 07:30-15:00, closed Monday); the real hours are to be supplied */
+  const H = [['Monday', null], ['Tuesday', [450, 900]], ['Wednesday', [450, 900]], ['Thursday', [450, 900]], ['Friday', [450, 900]], ['Saturday', [480, 840]], ['Sunday', [480, 840]]];
+  const fmt = (m) => { const h = Math.floor(m / 60), mm = String(m % 60).padStart(2, '0'); return ((h + 11) % 12 + 1) + ':' + mm + (h < 12 ? ' am' : ' pm'); };
+  const d = new Date(), idx = (d.getDay() + 6) % 7, now = d.getHours() * 60 + d.getMinutes();
+  $('#hours').innerHTML = H.map(([n, r], i) => `<tr data-today="${i === idx}"><td>${n}</td><td>${r ? fmt(r[0]) + ' – ' + fmt(r[1]) : 'Closed'}</td></tr>`).join('');
+  const t = H[idx][1], isOpen = !!t && now >= t[0] && now < t[1]; __loaf.open = isOpen;
+  const o = $('#open'); o.dataset.open = isOpen; $('#open-t').textContent = isOpen ? `Open now until ${fmt(t[1])} (placeholder hours)` : (t && now < t[0] ? `Opens today at ${fmt(t[0])} (placeholder hours)` : 'Closed right now (placeholder hours)');
+})();
+</script>
+</body>
+</html>

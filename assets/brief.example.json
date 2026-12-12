@@ -1,0 +1,12 @@
+{
+  "name": "Northwind Analytics",
+  "request": "Build a premium analytics dashboard for a B2B SaaS",
+  "description": "Self-serve analytics for revenue teams",
+  "audience": "RevOps managers using it daily on desktop",
+  "category": null,
+  "constraints": { "a11y": "AA", "performance": "strict", "brand": "auto" },
+  "dials": {},
+  "wants": [],
+  "surfaces": [{ "name": "app", "type": "app", "needs": ["layout-anim", "presence"] }],
+  "publicSite": false
+}
